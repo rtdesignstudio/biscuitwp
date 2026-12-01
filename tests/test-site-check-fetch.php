@@ -761,10 +761,10 @@ if ( $cmp_cf_eport > 0 ) {
 	list( $st, $h, $b ) = cmp_cf_http( $cmp_cf_eport, 'POST', '/verifica.php', 'url=' . rawurlencode( '"><script>alert(1)</script>' ), 'application/x-www-form-urlencoded' );
 	cmp_assert( 400 === $st && false === stripos( $b, '<script' ), 'endpoint: hostile input not echoed' );
 
-	foreach ( array( 'http://[::ffff:127.0.0.1]/', '2130706433', '8.8.8.8', 'exemplu.md/pagina', 'exemplu.md:443' ) as $cmp_cf_in ) {
+	foreach ( array( 'http://[::ffff:127.0.0.1]/', '2130706433', '8.8.8.8', 'exemplu.md//', 'exemplu.md:443' ) as $cmp_cf_in ) {
 		list( $st, $h, $b ) = cmp_cf_http( $cmp_cf_eport, 'POST', '/verifica.php', json_encode( array( 'url' => $cmp_cf_in, 'owner' => 1 ) ), 'application/json' );
 		$j = json_decode( $b, true );
-		cmp_assert( 400 === $st && is_array( $j ) && 'bad_url' === $j['code'] && 0 === strpos( $j['message'], 'Scrie doar adresa site-ului' ), "endpoint: {$cmp_cf_in} -> bad_url (bare domain only)" );
+		cmp_assert( 400 === $st && is_array( $j ) && 'bad_url' === $j['code'] && 0 === strpos( $j['message'], 'Scrie adresa site-ului sau a unei pagini' ), "endpoint: {$cmp_cf_in} -> bad_url (a site or a page address only)" );
 	}
 
 	list( $st, $h, $b ) = cmp_cf_http( $cmp_cf_eport, 'POST', '/verifica.php', 'url=exemplu.md', 'application/x-www-form-urlencoded', array( 'Origin' => 'https://evil.example' ) );

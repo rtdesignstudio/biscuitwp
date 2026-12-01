@@ -13,6 +13,14 @@
 	var T = LANG === 'en' ? {
 		empty: 'Enter your site\'s address, for example example.com.',
 		checking: 'Checking the site, up to 10 pages. It can take up to 45 seconds.',
+		checkingPage: 'Checking the page. It can take up to 30 seconds.',
+		stepsPage: [
+			'Opening the page as a new visitor',
+			'Looking for trackers: Google Analytics, Meta Pixel, Yandex, Clarity and others',
+			'Checking cookies set before consent',
+			'Looking for resources that send the IP address: Google Fonts, CDNs, Gravatar',
+			'Looking for the cookie banner and the policy link'
+		],
 		steps: [
 			'Opening the homepage as a new visitor',
 			'Looking for the pages of the site (sitemap)',
@@ -25,6 +33,7 @@
 		cancelled: 'You cancelled the check.',
 		law: 'Legal basis: ',
 		cleanVerdict: 'No problems found on the pages we checked.',
+		cleanVerdictSingle: 'No problems found on the page we checked.',
 		cleanLimits: 'What we cannot see from here: what scripts load after the page starts, what the site does with the data and what its policy says.',
 		issuesTitle: function (n) { return n === 1 ? 'We found one problem' : 'We found ' + n + ' problems'; },
 		unsureTitle: 'We cannot be sure',
@@ -35,6 +44,8 @@
 			time: function (n) { return 'We stopped after ' + n + (n === 1 ? ' page' : ' pages') + ' so the check does not take too long.'; }
 		},
 		pagesChecked: function (n) { return n === 1 ? 'We checked 1 page.' : 'We checked ' + n + ' pages.'; },
+		pagesSingle: function (p) { return 'We checked only the given page: ' + p + '.'; },
+		pagesSingleMoved: function (p, f) { return 'We checked only the given page: ' + p + ', which leads to ' + f + '.'; },
 		more: {
 			sitemap: function (n, c) { return 'The site has ' + n + ' pages; we checked the first ' + c + '. A full check is not available right now.'; },
 			links: function (n, c) { return 'The site has at least ' + n + ' pages; we checked the first ' + c + '. A full check is not available right now.'; }
@@ -50,7 +61,7 @@
 			not_html: 'could not be read'
 		},
 		failOther: 'could not be read',
-		badAddress: 'Enter only the site address, for example example.md. We check the homepage and the other pages ourselves.',
+		badAddress: 'Enter the site address or a page address, for example example.md or example.md/contact/.',
 		first: 'What to do first',
 		issuesList: 'Problems',
 		unsureList: 'To check',
@@ -88,11 +99,11 @@
 		errorTitle: 'We could not check the site',
 		errors: {
 			bad_request: 'Enter your site\'s address, for example example.com.',
-			bad_url: 'Enter only the site address, for example example.md. We check the homepage and the other pages ourselves.',
+			bad_url: 'Enter the site address or a page address, for example example.md or example.md/contact/.',
 			blocked_address: 'This address leads to a private or reserved network. We can only check public sites.',
 			fetch_failed: 'We could not open the site. Check the address or try again later.',
 			timeout: 'The site answered too slowly. Try again later.',
-			too_large: 'The homepage is over 2 MB, too much for an automatic check.',
+			too_large: 'The page is over 2 MB, too much for an automatic check.',
 			too_many_redirects: 'The site redirects too many times.',
 			http_status: 'The site answered with an error, so we could not read the page.',
 			not_html: 'This address does not lead to a web page.',
@@ -107,6 +118,14 @@
 	} : {
 		empty: 'Scrie adresa site-ului, de exemplu exemplu.md.',
 		checking: 'Verificăm site-ul, până la 10 pagini. Poate dura până la 45 de secunde.',
+		checkingPage: 'Verificăm pagina. Poate dura până la 30 de secunde.',
+		stepsPage: [
+			'Deschidem pagina, ca un vizitator nou',
+			'Căutăm trackere: Google Analytics, Meta Pixel, Yandex, Clarity și altele',
+			'Verificăm cookie-urile puse înainte de acord',
+			'Căutăm resurse care trimit IP-ul: Google Fonts, CDN-uri, Gravatar',
+			'Căutăm bannerul de cookie-uri și linkul spre politică'
+		],
 		steps: [
 			'Deschidem pagina principală, ca un vizitator nou',
 			'Căutăm paginile site-ului (sitemap)',
@@ -119,6 +138,7 @@
 		cancelled: 'Ai anulat verificarea.',
 		law: 'Baza legală: ',
 		cleanVerdict: 'N-am găsit probleme pe paginile verificate.',
+		cleanVerdictSingle: 'N-am găsit probleme pe pagina verificată.',
 		cleanLimits: 'Ce nu vedem de aici: ce încarcă scripturile după ce pornește pagina, ce face site-ul cu datele și ce scrie în politica lui.',
 		issuesTitle: function (n) { return n === 1 ? 'Am găsit o problemă' : 'Am găsit ' + n + de(n, 'probleme'); },
 		unsureTitle: 'Nu putem fi siguri',
@@ -129,6 +149,8 @@
 			time: function (n) { return 'Ne-am oprit după ' + n + de(n, 'pagini') + ', ca verificarea să nu dureze prea mult.'; }
 		},
 		pagesChecked: function (n) { return n === 1 ? 'Am verificat o pagină.' : 'Am verificat ' + n + de(n, 'pagini') + '.'; },
+		pagesSingle: function (p) { return 'Am verificat doar pagina dată: ' + p + '.'; },
+		pagesSingleMoved: function (p, f) { return 'Am verificat doar pagina dată: ' + p + ', care duce la ' + f + '.'; },
 		more: {
 			sitemap: function (n, c) { return 'Site-ul are ' + n + de(n, 'pagini') + '; am verificat primele ' + c + '. Verificarea completă nu e disponibilă acum.'; },
 			links: function (n, c) { return 'Site-ul are cel puțin ' + n + de(n, 'pagini') + '; am verificat primele ' + c + '. Verificarea completă nu e disponibilă acum.'; }
@@ -144,7 +166,7 @@
 			not_html: 'nu a putut fi citită'
 		},
 		failOther: 'nu a putut fi citită',
-		badAddress: 'Scrie doar adresa site-ului, de exemplu exemplu.md. Verificăm singuri pagina principală și celelalte pagini.',
+		badAddress: 'Scrie adresa site-ului sau a unei pagini, de exemplu exemplu.md sau exemplu.md/contacte/.',
 		first: 'Ce faci întâi',
 		issuesList: 'Probleme',
 		unsureList: 'De verificat',
@@ -182,11 +204,11 @@
 		errorTitle: 'Nu am putut verifica site-ul',
 		errors: {
 			bad_request: 'Scrie adresa site-ului, de exemplu exemplu.md.',
-			bad_url: 'Scrie doar adresa site-ului, de exemplu exemplu.md. Verificăm singuri pagina principală și celelalte pagini.',
+			bad_url: 'Scrie adresa site-ului sau a unei pagini, de exemplu exemplu.md sau exemplu.md/contacte/.',
 			blocked_address: 'Adresa duce spre o rețea privată sau rezervată. Putem verifica doar site-uri publice.',
 			fetch_failed: 'Nu am putut deschide site-ul. Verifică adresa sau încearcă din nou mai târziu.',
 			timeout: 'Site-ul a răspuns prea încet. Încearcă din nou mai târziu.',
-			too_large: 'Pagina principală are peste 2 MB, prea mult pentru o verificare automată.',
+			too_large: 'Pagina are peste 2 MB, prea mult pentru o verificare automată.',
 			too_many_redirects: 'Site-ul redirecționează de prea multe ori.',
 			http_status: 'Site-ul a răspuns cu o eroare, așa că nu am putut citi pagina.',
 			not_html: 'Adresa nu duce la o pagină web.',
@@ -203,15 +225,18 @@
 	function de(n, word) { var r = n % 100; return (r >= 1 && r <= 19 ? ' ' : ' de ') + word; }
 
 	/* The visitor's field, checked like the server does (site/api/lib/fetch.php,
-	   cmp_check_normalize_input): a bare domain only. Returns the host (punycode
-	   for an IDN) or '' when the input must be refused. */
+	   cmp_check_normalize_input): a site address, or a page of it (the query and
+	   fragment are cut). Returns the host (punycode for an IDN) or '' when the
+	   input must be refused; the form sends what the visitor typed. */
 	var LOCAL_TLDS = ['localhost', 'local', 'localdomain', 'internal', 'intranet', 'lan', 'home', 'corp', 'private', 'arpa', 'onion'];
 	function siteAddress(raw) {
 		var s = String(raw === undefined || raw === null ? '' : raw).replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, '');
 		if (s === '' || s.length > 300 || /[\x00-\x20\x7F]/.test(s)) { return ''; }
-		s = s.replace(/^https?:[/][/]/i, '');
-		if (s.charAt(s.length - 1) === '/') { s = s.slice(0, -1); }
-		if (s === '' || /[\/?#:@\\\[\]%]/.test(s)) { return ''; }
+		s = s.replace(/^https?:[/][/]/i, '').replace(/[#?][\s\S]*$/, '');
+		var slash = s.indexOf('/'), path = slash === -1 ? '' : s.slice(slash);
+		if (slash !== -1) { s = s.slice(0, slash); }
+		if (s === '' || /[:@\\\[\]%]/.test(s)) { return ''; }
+		if (path.indexOf('//') === 0 || /[\\\[\]]/.test(path)) { return ''; }
 		var h = s.toLowerCase(), labels, tld, i;
 		if (/[^\x00-\x7F]/.test(h)) {
 			try { h = new URL('https://' + h + '/').hostname; } catch (e) { return ''; }
@@ -227,6 +252,14 @@
 		return h;
 	}
 	window.cmpSiteAddress = siteAddress;
+	// A page address (a path other than "/", the query and fragment cut): only that page is checked.
+	function isPage(raw) {
+		if (!siteAddress(raw)) { return false; }
+		var s = String(raw).replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, '').replace(/^https?:[/][/]/i, '').replace(/[#?][\s\S]*$/, '');
+		var slash = s.indexOf('/');
+		return slash !== -1 && s.slice(slash) !== '/';
+	}
+	window.cmpIsPage = isPage;
 
 	/* Small DOM helpers: text only. */
 	function el(tag, cls, text) {
@@ -541,11 +574,14 @@
 		r.box.appendChild(ul);
 		var pages = data.pages && typeof data.pages === 'object' ? data.pages : {};
 		var checked = strs(pages.checked).length || (str(data.checked_url) ? 1 : 0);
-		var p = el('p', 'r-pages', checked ? T.pagesChecked(checked) : '');
+		var single = pages.single === true; // A page address: only that page was checked.
+		var asked = str(pages.requested) ? rel(str(pages.requested)) : '', got = str(data.checked_url) ? rel(str(data.checked_url)) : '';
+		var line = !single ? (checked ? T.pagesChecked(checked) : '') : (asked && got && asked !== got ? T.pagesSingleMoved(asked, got) : (asked || got ? T.pagesSingle(asked || got) : ''));
+		var p = el('p', 'r-pages', line);
 		var total = num(pages.total), src = str(pages.total_source);
 		var stopped = pages.stopped === 'requests' || pages.stopped === 'time' ? pages.stopped : '';
 		// When we stopped early, the stopped note explains it: a sitemap total also counts files, so "N pages" would mislead.
-		if (!stopped && total > checked && checked >= 10 && (src === 'sitemap' || src === 'links')) {
+		if (!single && !stopped && total > checked && checked >= 10 && (src === 'sitemap' || src === 'links')) {
 			p.appendChild(doc.createTextNode(' ' + T.more[src](total, checked)));
 		}
 		if (p.textContent) { r.box.appendChild(p); }
@@ -676,7 +712,7 @@
 			info = info.filter(function (f) { return str(f.id).indexOf('cmp:consent-manager-pro') !== 0; });
 		}
 		if (data.status === 'clean') {
-			r = summary('clean', data, T.cleanVerdict, counts);
+			r = summary('clean', data, data.pages && data.pages.single === true ? T.cleanVerdictSingle : T.cleanVerdict, counts);
 			detailed(r.box, unsure, T.unsureList);
 			passed(r.box, ok);
 			r.box.appendChild(el('p', 'muted', T.cleanLimits));
@@ -731,11 +767,11 @@
 	function setStep(li, state) {
 		li.className = 'run-step is-' + state;
 	}
-	function stepsStart() {
+	function stepsStart(page) {
 		stepsStop();
 		var ol = el('ol', 'run-steps');
 		ol.setAttribute('aria-hidden', 'true');
-		var items = T.steps.map(function (text, i) {
+		var items = (page ? T.stepsPage : T.steps).map(function (text, i) {
 			var li = el('li');
 			li.appendChild(el('span', 'run-num', String(i + 1)));
 			li.appendChild(el('span', 'run-text', text));
@@ -810,8 +846,9 @@
 			input.focus();
 			return;
 		}
-		status(T.checking);
-		stepsStart();
+		var page = isPage(url);
+		status(page ? T.checkingPage : T.checking);
+		stepsStart(page);
 		busy(true);
 		toReport();
 		ctrl = new window.AbortController();

@@ -73,11 +73,11 @@ function cmp_check_error_message( string $code, string $lang, int $status = 0 ):
 		'ro' => array(
 			'method_not_allowed' => 'Verificarea se pornește din formularul de pe pagină.',
 			'bad_request'        => 'Scrie adresa site-ului pe care vrei să-l verifici.',
-			'bad_url'            => 'Scrie doar adresa site-ului, de exemplu exemplu.md. Verificăm singuri pagina principală și celelalte pagini.',
+			'bad_url'            => 'Scrie adresa site-ului sau a unei pagini, de exemplu exemplu.md sau exemplu.md/contacte/.',
 			'blocked_address'    => 'Adresa duce spre o rețea privată sau rezervată. Putem verifica doar site-uri publice.',
 			'fetch_failed'       => 'Nu am putut deschide site-ul. Verifică adresa sau încearcă din nou mai târziu.',
 			'timeout'            => 'Site-ul a răspuns prea încet (peste 10 secunde). Încearcă din nou mai târziu.',
-			'too_large'          => 'Pagina principală are peste 2 MB, prea mult pentru o verificare automată.',
+			'too_large'          => 'Pagina are peste 2 MB, prea mult pentru o verificare automată.',
 			'too_many_redirects' => 'Site-ul redirecționează de prea multe ori (peste 3).',
 			'http_status'        => 'Site-ul a răspuns cu eroarea HTTP %d, așa că nu am putut citi pagina.',
 			'not_html'           => 'Adresa nu duce la o pagină web (HTML).',
@@ -89,11 +89,11 @@ function cmp_check_error_message( string $code, string $lang, int $status = 0 ):
 		'en' => array(
 			'method_not_allowed' => 'Start the check from the form on the page.',
 			'bad_request'        => 'Enter the address of the site you want to check.',
-			'bad_url'            => 'Enter only the site address, for example example.md. We check the homepage and the other pages ourselves.',
+			'bad_url'            => 'Enter the site address or a page address, for example example.md or example.md/contact/.',
 			'blocked_address'    => 'This address leads to a private or reserved network. We can only check public sites.',
 			'fetch_failed'       => 'We could not open the site. Check the address or try again later.',
 			'timeout'            => 'The site answered too slowly (over 10 seconds). Try again later.',
-			'too_large'          => 'The homepage is over 2 MB, too much for an automatic check.',
+			'too_large'          => 'The page is over 2 MB, too much for an automatic check.',
 			'too_many_redirects' => 'The site redirects too many times (over 3).',
 			'http_status'        => 'The site answered with HTTP error %d, so we could not read the page.',
 			'not_html'           => 'This address does not lead to a web page (HTML).',
@@ -171,7 +171,7 @@ function cmp_check_allowed_origins(): array {
  * refused before its step):
  *  1. method (405), browser cross-site requests (403);
  *  2. request fields (400 bad_request), counter folder not inside the web root (503);
- *  3. URL validation (400 bad_url): a bare site address only
+ *  3. URL validation (400 bad_url): a site address or a page of it
  *     (cmp_check_normalize_input), checked on https; invalid input creates no
  *     counter file at all;
  *  4. per-visitor limits (429): every valid attempt of a visitor counts;
@@ -225,7 +225,7 @@ function cmp_check_handle( array $req, string $rate_dir, string $services_path, 
 		return cmp_check_error( 'unavailable', $lang ); // Counters must never be web-reachable.
 	}
 
-	// The visitor gives a bare site address only; the pages are found by the check.
+	// The visitor gives a site address (the pages are found by the check) or one page (only it is checked).
 	$url = strlen( $in['url'] ) > 2048 ? false : cmp_check_normalize_input( $in['url'] );
 	if ( false === $url ) {
 		return cmp_check_error( 'bad_url', $lang );
@@ -321,6 +321,7 @@ function cmp_check_site( string $url, string $lang, string $services_path, ?call
 	}
 	$start    = microtime( true );
 	$deadline = $start + $lim['total_seconds'];
+	$single   = '/' !== (string) parse_url( $url, PHP_URL_PATH ); // A page address: that page only.
 	$resolver = isset( $net['resolver'] ) && is_callable( $net['resolver'] ) ? $net['resolver'] : null;
 	$ports    = isset( $net['ports'] ) && is_array( $net['ports'] ) ? $net['ports'] : null;
 	$loopback = ! empty( $net['loopback'] );
@@ -403,9 +404,12 @@ function cmp_check_site( string $url, string $lang, string $services_path, ?call
 		'total_source' => 'none',
 		'capped'       => false,
 		'stopped'      => null,
+		'single'       => $single,
+		'requested'    => cmp_check_plain( $url, 2048 ), // The address asked for (a page keeps its own path after a redirect).
 	);
-	if ( 'error' === $home['status'] ) {
+	if ( 'error' === $home['status'] || $single ) {
 		// The homepage itself could not be read (anti-bot page, empty page): no other page is tried.
+		// A page address: only that page is checked.
 		return cmp_check_site_response( array( $home ), 0, $final, $pages, $lang );
 	}
 

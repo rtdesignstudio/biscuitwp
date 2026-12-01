@@ -434,16 +434,20 @@ function cmp_check_normalize_url( string $in, ?array $ports = null ) {
 }
 
 /**
- * The visitor's field: a bare site address only, as 'https://<host>/', or false.
+ * The visitor's field: a site address, as 'https://<host>/', or a page of it,
+ * as 'https://<host><path>' (only that page is checked), or false.
  *
  * Accepts "exemplu.md", "www.exemplu.md", "http(s)://exemplu.md" and the same
- * with one trailing "/"; an IDN becomes punycode. Refuses any IP literal (in
- * any form, public ones too), any path beyond "/", query, fragment, port,
- * user:password@, single-label and local names, labels that are not
- * letters / digits / hyphens, a top-level label that is not alphabetic (2+
- * letters) or punycode ("xn--"), and names over 253 characters. The check
- * always starts on https (the scheme the visitor typed is not kept); the
- * pages found later go through cmp_check_normalize_url() instead.
+ * with a path ("exemplu.md/contacte/"); the query and the fragment are cut
+ * without an error, and a path of just "/" is the site. An IDN becomes
+ * punycode. The host part refuses any IP literal (in any form, public ones
+ * too), port, user:password@, "%", "[", "]", "\", single-label and local
+ * names, labels that are not letters / digits / hyphens, a top-level label
+ * that is not alphabetic (2+ letters) or punycode ("xn--"), and names over 253
+ * characters. A path that starts with "//" or holds "\", "[" or "]" is
+ * refused; the rest of it goes through cmp_check_normalize_url(), and the
+ * result must keep the same host. The check always starts on https (the
+ * scheme the visitor typed is not kept).
  *
  * @return string|false
  */
@@ -455,11 +459,13 @@ function cmp_check_normalize_input( string $in ) {
 	if ( 1 === preg_match( '#^https?://#i', $s ) ) {
 		$s = (string) preg_replace( '#^https?://#i', '', $s );
 	}
-	if ( '/' === substr( $s, -1 ) ) {
-		$s = substr( $s, 0, -1 );
-	}
-	// Only the host is left: no "/", "?", "#", ":", "@", "\", "[", "%" anywhere.
-	if ( '' === $s || 1 === preg_match( '#[/?\#:@\\\\\[\]%]#', $s ) ) {
+	// The fragment, then the query: cut, never an error.
+	$s = (string) preg_replace( '/[#?].*$/s', '', $s );
+	$slash = strpos( $s, '/' );
+	$path  = false === $slash ? '' : substr( $s, $slash );
+	$s     = false === $slash ? $s : substr( $s, 0, $slash );
+	// The host: no ":", "@", "\", "[", "]", "%" anywhere.
+	if ( '' === $s || 1 === preg_match( '#[:@\\\\\[\]%]#', $s ) ) {
 		return false;
 	}
 	$host = cmp_check_idn_host( $s );
@@ -479,8 +485,22 @@ function cmp_check_normalize_input( string $in ) {
 	if ( 1 !== preg_match( '/^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/', $tld ) || cmp_check_local_name( $host ) ) {
 		return false;
 	}
-	$out = cmp_check_normalize_url( 'https://' . $host . '/' );
-	return false === $out || 'https://' . $host . '/' !== $out ? false : $out;
+	$site = cmp_check_normalize_url( 'https://' . $host . '/' );
+	if ( false === $site || 'https://' . $host . '/' !== $site ) {
+		return false;
+	}
+	if ( '' === $path || '/' === $path ) {
+		return $site;
+	}
+	// A page: one leading "/" only, no "\", "[" or "]"; it never leaves the host.
+	if ( 0 === strpos( $path, '//' ) || 1 === preg_match( '#[\\\\\[\]]#', $path ) ) {
+		return false;
+	}
+	$page = cmp_check_normalize_url( 'https://' . $host . $path );
+	if ( false === $page || 0 !== strpos( $page, 'https://' . $host . '/' ) || cmp_check_url_host( $page ) !== $host ) {
+		return false;
+	}
+	return $page;
 }
 
 /** An absolute URL for a Location header seen at $base, or false (scheme other than http/https). */

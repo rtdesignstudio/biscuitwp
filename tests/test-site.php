@@ -990,7 +990,7 @@ foreach ( array( 'timeout' => 'nu a răspuns la timp', 'too_large' => 'pagina e 
 foreach ( array( 'timeout' => 'did not answer in time', 'too_large' => 'the page is too big', 'other_host' => 'leads to another site', 'limit' => 'request limit reached', 'not_html' => 'could not be read' ) as $code => $label ) {
 	cmp_assert( false !== strpos( $cmp_f_js, $code . ": '" . $label . "'" ), "verifica.js: EN page failure label for {$code}" );
 }
-foreach ( array( 'index.html' => 'Doar domeniul, fără căi sau parametri.', 'en/index.html' => 'Domain only, no paths or parameters.' ) as $page => $help ) {
+foreach ( array( 'index.html' => 'Domeniul sau adresa unei pagini.', 'en/index.html' => 'Domain or a page address.' ) as $page => $help ) {
 	$html = $cmp_site_read( $page );
 	cmp_assert( 1 === preg_match( '#<input\b[^>]*\bid="verifica-url"[^>]*>#', $html, $im ), "{$page}: url input" );
 	foreach ( array( 'inputmode="url"', 'autocapitalize="off"', 'spellcheck="false"', 'maxlength="300"', 'aria-describedby="verifica-eroare verifica-nota"' ) as $attr ) {
@@ -999,8 +999,21 @@ foreach ( array( 'index.html' => 'Doar domeniul, fără căi sau parametri.', 'e
 	cmp_assert( false !== strpos( $html, 'id="verifica-nota" class="muted small">' . $help . ' ' ), "{$page}: help text under the field" );
 	cmp_assert( 1 === preg_match( '#<p\b[^>]*\bid="verifica-eroare"[^>]*\shidden[^>]*>\s*</p>#', $html ), "{$page}: an empty, hidden place for the address error" );
 }
-cmp_assert( false !== strpos( $cmp_f_js, 'Scrie doar adresa site-ului, de exemplu exemplu.md. Verificăm singuri pagina principală și celelalte pagini.' ), 'verifica.js: RO bad-address message' );
-cmp_assert( false !== strpos( $cmp_f_js, 'Enter only the site address, for example example.md. We check the homepage and the other pages ourselves.' ), 'verifica.js: EN bad-address message' );
+cmp_assert( false !== strpos( $cmp_f_js, 'Scrie adresa site-ului sau a unei pagini, de exemplu exemplu.md sau exemplu.md/contacte/.' ), 'verifica.js: RO bad-address message' );
+cmp_assert( false !== strpos( $cmp_f_js, 'Enter the site address or a page address, for example example.md or example.md/contact/.' ), 'verifica.js: EN bad-address message' );
+cmp_assert( false === strpos( $cmp_f_js, 'Scrie doar adresa site-ului' ) && false === strpos( $cmp_f_js, 'Enter only the site address' ), 'verifica.js: no old domain-only message left' );
+cmp_assert( false === strpos( $cmp_f_js, 'Pagina principală are peste 2 MB' ) && false === strpos( $cmp_f_js, 'The homepage is over 2 MB' ), 'verifica.js: too_large names the page, not the homepage' );
+// A page address: only that page is checked (#verificator-pagina).
+foreach ( array( 'Am verificat doar pagina dată: ', 'We checked only the given page: ', 'N-am găsit probleme pe pagina verificată.', 'No problems found on the page we checked.', 'pages.single', 'pages.requested', ', care duce la ', ', which leads to ',
+	'Verificăm pagina. Poate dura până la 30 de secunde.', 'Checking the page. It can take up to 30 seconds.', 'Deschidem pagina, ca un vizitator nou', 'Opening the page as a new visitor', 'stepsPage' ) as $cmp_f_s ) {
+	cmp_assert( false !== strpos( $cmp_f_js, $cmp_f_s ), "verifica.js: one-page report says „{$cmp_f_s}”" );
+}
+foreach ( array( 'index.html' => 'Domeniul sau adresa unei pagini. Citim până la 10 pagini publice și nu păstrăm nici adresa, nici rezultatul.', 'en/index.html' => 'Domain or a page address. We read up to 10 public pages and keep neither the address nor the result.' ) as $cmp_f_p => $cmp_f_s ) {
+	cmp_assert( false !== strpos( $cmp_site_read( $cmp_f_p ), $cmp_f_s ), "{$cmp_f_p}: the note under the field allows a page address" );
+}
+foreach ( array( 'confidentialitate/index.html' => 'Dacă scrii adresa unei pagini, citim doar pagina aceea.', 'en/privacy/index.html' => 'If you enter a page address, we read only that page.' ) as $cmp_f_p => $cmp_f_s ) {
+	cmp_assert( false !== strpos( $cmp_site_read( $cmp_f_p ), $cmp_f_s ), "{$cmp_f_p}: privacy says a page address reads only that page" );
+}
 // The validator, run in node (no DOM: the script only exposes window.cmpSiteAddress).
 $cmp_f_node = trim( (string) @shell_exec( 'command -v node' ) );
 if ( '' === $cmp_f_node ) {
@@ -1009,17 +1022,20 @@ if ( '' === $cmp_f_node ) {
 	$cmp_f_cases = array(
 		'exemplu.md' => 'exemplu.md', 'www.exemplu.md' => 'www.exemplu.md', 'https://exemplu.md' => 'exemplu.md',
 		'http://Exemplu.MD/' => 'exemplu.md', '  exemplu.md  ' => 'exemplu.md', 'bălți.md' => 'xn--blți-' ,
-		'exemplu.md/pagina' => '', 'exemplu.md//' => '', 'exemplu.md?a=1' => '', 'exemplu.md#x' => '', 'exemplu.md:8080' => '',
+		'exemplu.md/pagina' => 'exemplu.md', 'https://rt.md/undebanii/' => 'rt.md', 'exemplu.md?a=1' => 'exemplu.md', 'exemplu.md#x' => 'exemplu.md',
+		'exemplu.md//' => '', 'exemplu.md//cale' => '', 'exemplu.md/a\\b' => '', 'exemplu.md/[x]' => '', '127.0.0.1/p' => '', 'localhost/p' => '', 'exemplu.md:8080' => '',
 		'user@exemplu.md' => '', 'http://user:pw@exemplu.md' => '', '127.0.0.1' => '', '8.8.8.8' => '', '[::1]' => '', '2130706433' => '',
 		'0x7f.1' => '', 'localhost' => '', 'intranet' => '', 'exemplu' => '', 'exem_plu.md' => '', '-exemplu.md' => '', 'exemplu-.md' => '',
 		'exemplu.m1' => '', 'exemplu.123' => '', 'exemplu.md.' => '', 'ftp://exemplu.md' => '', 'exemplu .md' => '', 'a.local' => '', 'a.lan' => '',
 		'xn--80ak6aa92e.com' => 'xn--80ak6aa92e.com', 'exemplu.xn--p1ai' => 'exemplu.xn--p1ai', str_repeat( 'a', 250 ) . '.md' => '', str_repeat( 'a', 64 ) . '.md' => '',
 	);
 	$cmp_f_script = 'global.window={};global.document={documentElement:{lang:"ro"},getElementById:function(){return null;},querySelectorAll:function(){return [];},querySelector:function(){return null;}};'
-		. 'require(process.argv[1]);var c=JSON.parse(process.argv[2]),o={};Object.keys(c).forEach(function(k){o[k]=window.cmpSiteAddress(k);});console.log(JSON.stringify(o));';
+		. 'require(process.argv[1]);var c=JSON.parse(process.argv[2]),o={};Object.keys(c).forEach(function(k){o[k]=window.cmpSiteAddress(k);});o.__page=[\'exemplu.md\',\'exemplu.md/\',\'exemplu.md/?x=1\',\'https://rt.md/undebanii/\',\'exemplu.md/p#y\'].map(function(k){return window.cmpIsPage(k);});console.log(JSON.stringify(o));';
 	$cmp_f_out = (string) @shell_exec( escapeshellarg( $cmp_f_node ) . ' -e ' . escapeshellarg( $cmp_f_script ) . ' ' . escapeshellarg( $cmp_site_root . '/site/assets/verifica.js' ) . ' ' . escapeshellarg( json_encode( array_fill_keys( array_keys( $cmp_f_cases ), 1 ) ) ) . ' 2>&1' );
 	$cmp_f_got = json_decode( trim( $cmp_f_out ), true );
 	cmp_assert( is_array( $cmp_f_got ), 'verifica.js: the validator runs in node' );
+	cmp_assert_eq( is_array( $cmp_f_got ) && isset( $cmp_f_got['__page'] ) ? $cmp_f_got['__page'] : null, array( false, false, false, true, true ), 'verifica.js: cmpIsPage tells a page address from a site address' );
+	unset( $cmp_f_got['__page'] );
 	foreach ( $cmp_f_cases as $in => $want ) {
 		$got = is_array( $cmp_f_got ) && array_key_exists( $in, $cmp_f_got ) ? $cmp_f_got[ $in ] : null;
 		$ok  = '' === $want ? '' === $got : ( 'xn--blți-' === $want ? ( is_string( $got ) && 0 === strpos( $got, 'xn--' ) ) : $got === $want );

@@ -128,12 +128,22 @@ foreach ( array(
 	'https://bücher.de/'       => 'https://xn--bcher-kva.de/',
 	'exemplu.xn--p1ai'         => 'https://exemplu.xn--p1ai/',
 	'a-b.c-d.co.uk'            => 'https://a-b.c-d.co.uk/',
+	// A page (#verificator-pagina): the path is kept, the query and fragment are cut.
+	'exemplu.md/pagina'             => 'https://exemplu.md/pagina',
+	'exemplu.md/pagina/'            => 'https://exemplu.md/pagina/',
+	'https://rt.md/undebanii/'      => 'https://rt.md/undebanii/',
+	'exemplu.md/?sda=cdasfrf.dcv'   => 'https://exemplu.md/',
+	'exemplu.md/p?x=1#y'            => 'https://exemplu.md/p',
+	'exemplu.md#x'                  => 'https://exemplu.md/',
+	'exemplu.md/#x'                 => 'https://exemplu.md/',
+	'exemplu.md?x'                  => 'https://exemplu.md/',
+	'ștefan.md/despre'              => 'https://xn--tefan-e9b.md/despre',
 ) as $in => $want ) {
 	cmp_assert_eq( cmp_check_normalize_input( $in ), $want, 'input accepts ' . $in );
 }
 foreach ( array(
 	'', '   ', '8.8.8.8', 'http://1.1.1.1/', 'https://8.8.8.8', '[2001:4860::1]', 'http://[2001:4860::1]/', '2130706433', '0x7f.0.0.1', '0177.0.0.1', '127.1', 'http://0x7f000001/',
-	'::1', '1.1.1.1.', 'exemplu.md/?sda=cdasfrf.dcv', 'exemplu.md/pagina', 'exemplu.md/pagina/', 'exemplu.md#x', 'exemplu.md/#x', 'exemplu.md?x', 'exemplu.md//',
+	'::1', '1.1.1.1.', 'exemplu.md//', 'exemplu.md//cale', 'exemplu.md:443/p', 'user@exemplu.md/p', '8.8.8.8/p', 'localhost/p', 'exemplu.md\\p', 'exemplu.md/a\\b', 'exemplu.md/[x]', '?x', '#x', '/pagina',
 	'exemplu.md:443', 'https://exemplu.md:443/', 'exemplu.md:8080', 'user@exemplu.md', 'http://user:pass@exemplu.md/', 'exemplu', 'localhost', 'printer.local',
 	'db.internal', 'foo.localhost', 'exe_mplu.md', '-x.md', 'x-.md', 'exemplu.m', 'exemplu.123', 'exemplu.md1', 'exemplu..md', '.exemplu.md', 'exemplu.md.',
 	'ftp://exemplu.md', '//exemplu.md', 'javascript:alert(1)', 'file:///etc/passwd', 'exemplu.md\\x', 'exe mplu.md', "exem\nplu.md", '%65xemplu.md',
@@ -141,11 +151,15 @@ foreach ( array(
 ) as $bad ) {
 	cmp_assert( false === cmp_check_normalize_input( $bad ), 'input refuses ' . json_encode( $bad ) );
 }
-cmp_assert( 1 === preg_match( '/^Scrie doar adresa site-ului, de exemplu exemplu\.md\. Verificăm singuri pagina principală și celelalte pagini\.$/u', cmp_check_error_message( 'bad_url', 'ro' ) ), 'input: bad_url RO message' );
-cmp_assert_eq( cmp_check_error_message( 'bad_url', 'en' ), 'Enter only the site address, for example example.md. We check the homepage and the other pages ourselves.', 'input: bad_url EN message' );
+foreach ( array( 'exemplu.md/%2e%2e/%2e%2e/x', 'exemplu.md/../x', 'exemplu.md/a/../../b', 'exemplu.md/%2F%2Fevil.md/x' ) as $in ) {
+	$u = cmp_check_normalize_input( $in );
+	cmp_assert( false === $u || 'exemplu.md' === cmp_check_url_host( $u ), 'input: a path never leaves the host: ' . $in );
+}
+cmp_assert_eq( cmp_check_error_message( 'bad_url', 'ro' ), 'Scrie adresa site-ului sau a unei pagini, de exemplu exemplu.md sau exemplu.md/contacte/.', 'input: bad_url RO message' );
+cmp_assert_eq( cmp_check_error_message( 'bad_url', 'en' ), 'Enter the site address or a page address, for example example.md or example.md/contact/.', 'input: bad_url EN message' );
 // Through handle: a path or an IP is bad_url, nothing counted; the fetch starts on https://host/.
 $cmp_cd_in_dir = $cmp_cd_tmp . '/input-counters';
-foreach ( array( '8.8.8.8', 'http://1.1.1.1/', 'exemplu.md/?sda=cdasfrf.dcv', 'exemplu.md/pagina', 'exemplu.md#x', '[2001:4860::1]', 'exemplu.md:443' ) as $bad ) {
+foreach ( array( '8.8.8.8', 'http://1.1.1.1/', 'exemplu.md//', '8.8.8.8/p', '[2001:4860::1]', 'exemplu.md:443' ) as $bad ) {
 	$r = cmp_check_handle( array( 'method' => 'POST', 'content_type' => '', 'body' => '', 'post' => array( 'url' => $bad, 'owner' => '1' ), 'ip' => '192.0.2.9' ), $cmp_cd_in_dir, $cmp_cd_svc, 1700000000, function () {
 		return array( 'ok' => false, 'error' => 'fetch_failed' );
 	} );
@@ -364,7 +378,7 @@ if ( $cmp_cd_port > 0 && $cmp_cd_sport > 0 ) {
 	cmp_assert( is_array( $gt ) && array( '/p/3' ) === $cmp_cd_paths( $gt['pages'] ) && 'issues' === $r['body']['status'] && in_array( $gt['id'], $r['body']['top'], true ), 's50: the tracker of /p/3 is reported with its page, issues, in top' );
 	// The response shape: the design's keys, nothing internal.
 	cmp_assert_eq( array_keys( $r['body'] ), array( 'status', 'findings', 'cmp', 'checked_url', 'engine', 'pages', 'passed', 'top', 'wordpress' ), 'response: top-level keys' );
-	cmp_assert_eq( array_keys( $p ), array( 'checked', 'failed', 'total', 'total_source', 'capped', 'stopped' ), 'response: pages keys' );
+	cmp_assert_eq( array_keys( $p ), array( 'checked', 'failed', 'total', 'total_source', 'capped', 'stopped', 'single', 'requested' ), 'response: pages keys' );
 	cmp_assert( null === $p['stopped'], 's50: not stopped early' );
 	$k = cmp_cd_keys( $r['body'] );
 	cmp_assert( ! isset( $k['rank'] ) && ! isset( $k['detail'] ) && ! isset( $k['ok'] ) && ! isset( $k['body'] ), 'response: no rank, detail or fetch internals anywhere' );
@@ -564,6 +578,40 @@ $cmp_cd_ok = function ( $url ) {
 $cmp_cd_req = function ( array $over ) {
 	return array_merge( array( 'method' => 'POST', 'content_type' => 'application/x-www-form-urlencoded', 'body' => '', 'post' => array(), 'ip' => '192.0.2.10' ), $over );
 };
+
+// A page address checks that page only (#verificator-pagina).
+$cmp_cd_page = function ( $over_fetch ) use ( $cmp_cd_req, $cmp_cd_tmp, $cmp_cd_svc ) {
+	static $n = 0;
+	$n++;
+	$seen = array();
+	$r    = cmp_check_handle( $cmp_cd_req( array( 'post' => array( 'url' => $over_fetch[0] ), 'ip' => '192.0.2.' . ( 200 + $n ) ) ), $cmp_cd_tmp . '/page', $cmp_cd_svc, 1700000000, function ( $u ) use ( &$seen, $over_fetch ) {
+		$seen[] = $u;
+		return call_user_func( $over_fetch[1], $u );
+	} );
+	return array( $r, $seen );
+};
+list( $r, $seen ) = $cmp_cd_page( array( 'exemplu.md/pagina/', $cmp_cd_ok ) );
+cmp_assert_eq( $seen, array( 'https://exemplu.md/pagina/' ), 'page: only the given page is fetched (no robots.txt, sitemap or links)' );
+cmp_assert( 200 === $r['code'] && true === $r['body']['pages']['single'] && 1 === count( $r['body']['pages']['checked'] ), 'page: one page checked, pages.single true' );
+list( $r, $seen ) = $cmp_cd_page( array( 'exemplu.md', $cmp_cd_ok ) );
+cmp_assert( 200 === $r['code'] && false === $r['body']['pages']['single'] && in_array( 'https://exemplu.md/robots.txt', $seen, true ), 'page: a bare domain still discovers pages, pages.single false' );
+list( $r ) = $cmp_cd_page( array( 'exemplu.md/p', function ( $u ) {
+	return array( 'ok' => true, 'status' => 404, 'headers' => array( 'content-type' => 'text/html' ), 'body' => '<html></html>', 'final_url' => $u, 'error' => '' );
+} ) );
+cmp_assert( 'http_status' === ( isset( $r['body']['code'] ) ? $r['body']['code'] : '' ), 'page: a 404 page is an http_status error, not a clean report' );
+list( $r ) = $cmp_cd_page( array( 'exemplu.md/p', function ( $u ) {
+	return array( 'ok' => true, 'status' => 200, 'headers' => array( 'content-type' => 'application/pdf' ), 'body' => '%PDF', 'final_url' => $u, 'error' => '' );
+} ) );
+cmp_assert( 'not_html' === ( isset( $r['body']['code'] ) ? $r['body']['code'] : '' ), 'page: a PDF is not_html' );
+list( $r, $seen ) = $cmp_cd_page( array( 'exemplu.md/p', function ( $u ) use ( $cmp_cd_ok ) {
+	$x = call_user_func( $cmp_cd_ok, $u );
+	$x['final_url'] = 'https://exemplu.md/'; // The page redirected to the homepage.
+	return $x;
+} ) );
+cmp_assert( 1 === count( $seen ) && true === $r['body']['pages']['single'], 'page: a redirect to the homepage stays a one-page check' );
+cmp_assert_eq( $r['body']['pages']['requested'], 'https://exemplu.md/p', 'page: the response names the page asked for, also after a redirect' );
+cmp_assert_eq( cmp_check_error_message( 'too_large', 'ro' ), 'Pagina are peste 2 MB, prea mult pentru o verificare automată.', 'page: too_large RO names the page, not the homepage' );
+cmp_assert_eq( cmp_check_error_message( 'too_large', 'en' ), 'The page is over 2 MB, too much for an automatic check.', 'page: too_large EN names the page, not the homepage' );
 
 // The owner box is gone (#748): the check runs without it, and ignores it when an old page still sends it.
 $i = 0;
