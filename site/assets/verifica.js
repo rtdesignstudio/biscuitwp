@@ -561,7 +561,15 @@
 	// how many pages were checked and, over 10, how many the site has.
 	function summary(kind, data, verdict, counts) {
 		var r = box(kind, '');
-		r.head.appendChild(el('span', 'r-host', host(str(data.checked_url))));
+		// A page address shows the page asked for (host and path); a site shows its host.
+		var pg = data.pages && typeof data.pages === 'object' ? data.pages : {};
+		var shown = host(str(data.checked_url));
+		if (pg.single === true && str(pg.requested)) {
+			try { var q = new URL(str(pg.requested)); shown = q.hostname + decodeURI(q.pathname); } catch (e) { shown = str(pg.requested); }
+		}
+		var hs = el('span', 'r-host', shown);
+		hs.setAttribute('title', shown); // Cut with "…" when long: the whole address on hover.
+		r.head.appendChild(hs);
 		r.head.appendChild(doc.createTextNode(' ')); // read as two words, not "exemplu.mdAm"
 		r.head.appendChild(el('span', 'r-verdict', verdict));
 		var ul = el('ul', 'facts r-facts');
