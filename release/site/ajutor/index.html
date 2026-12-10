@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ajutor · BiscuitWP</title>
+<meta name="description" content="Problemele cele mai dese cu BiscuitWP și cum le rezolvi, plus unde ne scrii când nu merge.">
+<link rel="stylesheet" href="../style.css?v=67b03ba4">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/biscuit-192.png">
+<link rel="apple-touch-icon" href="/assets/favicon/biscuit-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/site.js?v=e1cbd985" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="site">
+<div class="wrap">
+<p class="brand"><a href="/"><img src="/assets/icon/biscuit-88.webp" width="40" height="40" alt="">BiscuitWP</a></p>
+<nav aria-label="Pagini">
+<ul>
+<li><a href="/ajutor/" aria-current="page">Ajutor</a></li>
+<li><a href="/securitate/">Securitate</a></li>
+<li><a href="/confidentialitate/">Confidențialitate</a></li>
+<li><a href="/changelog/">Changelog</a></li>
+<li><a href="https://github.com/rtdesignstudio/biscuitwp">GitHub</a></li>
+</ul>
+</nav>
+<p class="lang"><a href="/en/help/" hreflang="en" lang="en">English</a></p>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Ajutor</h1>
+<p class="lead">Problemele cele mai dese și cum le rezolvi singur, în câteva minute. Dacă nu găsești răspunsul aici, vezi mai jos <a href="#scrie">unde ne scrii</a>.</p>
+
+<h2 id="inainte">Întâi, patru verificări</h2>
+<ol>
+<li><strong>Citește „Ghid” din plugin:</strong> BiscuitWP → Ghid. Fiecare ecran are și un link „Ghid” spre partea lui.</li>
+<li><strong>Verifică site-ul din afară</strong> pe <a href="/">pagina principală</a>: citim până la 10 pagini publice și îți arătăm ce se încarcă înainte de acord.</li>
+<li><strong>Actualizează la ultima versiune:</strong> Module → rândul BiscuitWP → „Caută actualizări”. Ce s-a schimbat e în <a href="/changelog/">Changelog</a>.</li>
+<li><strong>Golește cache-ul paginilor</strong> (pluginul de cache, CDN-ul, serverul) după orice schimbare în BiscuitWP. Paginile din cache păstrează bannerul și scripturile vechi.</li>
+</ol>
+
+<h2 id="probleme">Probleme dese</h2>
+
+<details id="banner-nu-apare"><summary>Bannerul nu apare</summary>
+<ul>
+<li>Deschide site-ul într-o <strong>fereastră privată</strong>. Dacă ai ales deja o dată, bannerul nu mai apare: alegerea e ținută minte în cookie-ul <code>cmp_consent</code>.</li>
+<li><strong>Golește cache-ul paginilor.</strong> O pagină salvată înainte de instalare nu are bannerul.</li>
+<li>Dacă browserul trimite <strong>Global Privacy Control</strong> (de exemplu Brave sau o extensie de confidențialitate), refuzul se aplică singur și bannerul nu se mai arată. Poți opri asta din Setări, la „Respectă semnalul Global Privacy Control (GPC)”.</li>
+<li>În modul <strong>Light</strong>, bannerul e o bară discretă jos, nu o fereastră.</li>
+</ul>
+</details>
+
+<details id="inainte-de-acord"><summary>Un tracker se încarcă înainte de acord</summary>
+<ul>
+<li>Rulează verificarea de pe <a href="/">pagina principală</a> sau din plugin, la Verificare. Raportul spune ce se încarcă și de pe ce pagină.</li>
+<li>Un serviciu cunoscut (Google Analytics, Meta Pixel, Hotjar și altele) se blochează din <strong>Servicii</strong>. Unul care lipsește din listă se adaugă ca <strong>Serviciu personalizat</strong>.</li>
+<li>Un script pus direct în temă primește atributul <code>data-cmp-category="statistics"</code> sau <code>"marketing"</code> și pornește doar după acord. Merge și pe <code>&lt;iframe&gt;</code>. Detalii în <a href="https://github.com/rtdesignstudio/biscuitwp#custom-services-and-data-cmp-category">README</a>.</li>
+<li>Dacă trackerul vine de la alt plugin, verifică dacă acel plugin are propriul mod de consimțământ și oprește-l, ca să nu se bată cap în cap.</li>
+</ul>
+</details>
+
+<details id="fonturi"><summary>Google Fonts, un CDN public sau Gravatar apar în raport</summary>
+<p>Acestea trimit adresa IP a vizitatorului înainte de orice alegere, deci bannerul nu le poate opri. Se rezolvă pe server:</p>
+<ul>
+<li><strong>Google Fonts:</strong> în Setări, la „Localizare Google Fonts”, bifează „Servește Google Fonts local”, salvează, apoi apasă „Localizează fonturile”. Merge în modul Pro, pentru fonturile puse cu <code>&lt;link&gt;</code>. Cele încărcate din fișierele CSS ale temei sau din JavaScript se mută manual în temă.</li>
+<li><strong>Un CDN public</strong> (jsdelivr, unpkg, cdnjs): fișierele se copiază pe serverul site-ului și tema le încarcă de acolo.</li>
+<li><strong>Gravatar:</strong> în WordPress, Setări → Discuții, oprește afișarea avatarelor, sau folosește un plugin de avatare locale.</li>
+</ul>
+</details>
+
+<details id="harta"><summary>Harta Google se încarcă înainte de acord</summary>
+<p>În Servicii, la rândul „Google Maps JavaScript API”, bifează „ține harta până la acord” și salvează. Apoi golește cache-ul paginilor și verifică harta într-o fereastră privată: apare după „Accept”.</p>
+</details>
+
+<details id="statistici"><summary>Statisticile Google arată mai puține vizite</summary>
+<p>E de așteptat: cine refuză nu mai e numărat. În Setări, la „Mod de măsurare”:</p>
+<ul>
+<li><strong>Strict</strong> (implicit): trackerele Google nu se încarcă deloc înainte de acord.</li>
+<li><strong>Advanced:</strong> Google Analytics 4 și Tag Manager se încarcă cu Consent Mode „refuzat” și trimit semnale fără cookie-uri, din care Google estimează vizitele celor care refuză.</li>
+</ul>
+<p>După schimbarea modului, regenerează paginile legale, ca politica de cookie-uri să spună același lucru.</p>
+</details>
+
+<details id="update"><summary>Update-ul nu apare sau apare un avertisment despre update-uri</summary>
+<ul>
+<li>În Module, pe rândul BiscuitWP, apasă „Caută actualizări”.</li>
+<li>Site-urile care blochează cererile spre wordpress.org (un plugin de securitate sau o setare a gazdei) nu primesc update-uri de la niciun plugin. Permite-le, sau descarcă ultima versiune din <a href="https://github.com/rtdesignstudio/biscuitwp/releases/latest">GitHub Releases</a> și urc-o din Module → Adaugă modul nou → Încarcă modul.</li>
+<li>Avertismentul că update-urile nu pot fi verificate înseamnă că pluginul n-a mai putut citi semnătura update-urilor de mult timp. Verifică dacă serverul poate accesa <code>biscuitwp.rt.md</code>; dacă poate și avertismentul rămâne, scrie-ne.</li>
+</ul>
+</details>
+
+<details id="wpml"><summary>Eroare fatală la reactivare, pe un site cu WPML</summary>
+<p>Pe unele site-uri cu WPML, la dezactivarea și reactivarea unui plugin apare o eroare fatală venită din WPML, nu din BiscuitWP. Reîncarcă pagina Module și activează din nou pluginul. Dacă eroarea rămâne, scrie-ne cu mesajul complet.</p>
+</details>
+
+<details id="meta"><summary><span>Cookie-ul <code>_fbp</code> apare înainte de acord</span></summary>
+<p>Pluginul oficial „Meta for WordPress” pune <code>_fbp</code> din server, înainte ca pagina să ajungă în browser. BiscuitWP blochează scriptul Meta, dar nu poate opri un cookie pus de server. Soluția: adaugă pixelul ca Serviciu personalizat în categoria Marketing și dezactivează pluginul Meta. Pierzi evenimentele trimise de pe server (Conversions API).</p>
+</details>
+
+<details id="legale"><summary>Paginile legale nu arată serviciile noi</summary>
+<p>După un update sau după ce adaugi servicii, mergi la Pagini legale și regenerează-le. Tabelul de cookie-uri (<code>[cmp_cookie_table]</code>) se completează din scanare.</p>
+</details>
+
+<details id="redeschide"><summary>Cum își schimbă vizitatorul alegerea</summary>
+<p>Pune în footer un link care redeschide setările: shortcode-ul <code>[cmp_cookie_settings_link]</code>, un link de meniu cu adresa <code>#cmp-settings</code> sau orice element cu atributul <code>data-cmp-settings</code>. Legea cere ca retragerea acordului să fie la fel de ușoară ca acordul.</p>
+</details>
+
+<h2 id="scrie">Unde ne scrii</h2>
+<ul>
+<li><strong>O eroare.</strong> Ceva nu merge cum scrie în ghid: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=bug.yml">raportează pe GitHub</a>.</li>
+<li><strong>O idee.</strong> O funcție nouă sau un serviciu de adăugat în listă: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=idea.yml">propune pe GitHub</a>.</li>
+<li><strong>O întrebare.</strong> Sau detalii pe care nu le vrei publice: <a href="mailto:biscuitwp@in.rt.md">biscuitwp@in.rt.md</a>.</li>
+<li><strong>Securitate.</strong> Niciodată public: vezi <a href="/securitate/">Securitate</a>.</li>
+</ul>
+<p>Pe GitHub totul e public: nu scrie parole, chei sau date ale vizitatorilor. Răspundem în română sau engleză, cât de repede putem. Pluginul e gratuit, la fel și ajutorul, așa că nu avem termene garantate.</p>
+
+<h3 id="ce-sa-scrii">Ce ne ajută să răspundem repede</h3>
+<ul>
+<li>versiunea BiscuitWP, a WordPress și a PHP;</li>
+<li>modul bannerului (Pro sau Light) și, la Pro, modul de măsurare (Strict sau Advanced);</li>
+<li>tema și pluginurile care contează: cache, constructor de pagini, statistici, multilingv;</li>
+<li>adresa unei pagini unde se vede problema și pașii ca s-o vedem și noi;</li>
+<li>o captură de ecran și, pentru scripturi, erorile din consola browserului (F12).</li>
+</ul>
+</main>
+<footer class="site">
+<div class="wrap">
+<p class="made">Făcut de <a href="https://rt.md/" class="rt"><svg class="sym" viewBox="168.695 162.277 46.734 60.156" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 208.25 177.652344 C 207.855469 178.664062 206.433594 178.652344 206.03125 177.644531 C 204.433594 173.6875 200.550781 170.886719 196.023438 170.886719 L 179.152344 170.886719 C 178.136719 170.886719 177.316406 171.707031 177.316406 172.726562 L 177.296875 208.15625 C 177.296875 209.507812 176.757812 210.804688 175.800781 211.757812 C 174.273438 213.28125 173.027344 214.523438 172.210938 215.339844 C 172.203125 215.34375 172.199219 215.351562 172.191406 215.359375 C 170.90625 216.582031 168.722656 215.605469 168.695312 213.832031 C 168.695312 213.800781 168.695312 213.769531 168.695312 213.738281 L 168.695312 170.070312 C 168.695312 165.003906 172.839844 162.277344 176.738281 162.277344 L 196.023438 162.277344 C 198.601562 162.277344 201.148438 162.796875 203.527344 163.804688 C 204.792969 164.347656 205.933594 165.144531 206.824219 166.171875 C 206.832031 166.183594 206.84375 166.195312 206.84375 166.203125 C 206.933594 166.304688 207.011719 166.402344 207.082031 166.503906 C 208.914062 168.925781 209.992188 173.1875 208.25 177.652344 Z"/><path fill="currentColor" d="M 213.816406 220.914062 C 212.085938 222.433594 209.417969 222.195312 207.789062 220.566406 L 197.160156 209.9375 C 196.886719 209.664062 196.507812 209.507812 196.121094 209.507812 C 195.730469 209.507812 195.355469 209.664062 195.078125 209.941406 L 187.550781 217.480469 C 183.703125 221.328125 181.105469 221.976562 176.734375 221.976562 C 175.863281 221.976562 174.367188 221.84375 172.878906 221.074219 C 172.3125 220.785156 172.308594 219.964844 172.863281 219.652344 C 173.199219 219.46875 173.496094 219.246094 173.746094 219 C 174.441406 218.300781 204.328125 188.535156 204.402344 188.457031 C 204.425781 188.429688 204.457031 188.386719 204.488281 188.34375 L 207.921875 184.90625 C 211.191406 181.640625 212.515625 177.464844 212.359375 173.4375 C 212.335938 172.816406 213.175781 172.59375 213.445312 173.152344 C 215.214844 176.800781 215.429688 180.199219 215.429688 181.625 C 215.429688 186.304688 213.75 190.808594 210.765625 194.234375 L 203.246094 201.765625 C 202.671875 202.339844 202.671875 203.269531 203.246094 203.839844 L 213.894531 214.492188 C 214.628906 215.222656 215.15625 216.167969 215.265625 217.199219 C 215.414062 218.621094 214.882812 219.976562 213.816406 220.914062 Z"/></svg>RT Design Studio</a>. Gratuit și open-source, sub licența <a href="https://github.com/rtdesignstudio/biscuitwp/blob/main/LICENSE">GPL-2.0-or-later</a>.</p>
+<ul>
+<li><a href="https://github.com/rtdesignstudio/biscuitwp">GitHub</a></li>
+<li><a href="/ajutor/">Ajutor</a></li>
+<li><a href="/securitate/">Securitate</a></li>
+<li><a href="/confidentialitate/">Confidențialitate</a></li>
+<li><a href="/changelog/">Changelog</a></li>
+<li><a href="/en/help/" hreflang="en" lang="en">English</a></li>
+</ul>
+</div>
+</footer>
+<script>(function(k,u){try{if(localStorage.getItem('wsa-feedback-'+k)||/[#&]wsa=/.test(location.hash)){var s=document.createElement('script');s.src=u;s.async=true;document.head.appendChild(s)}}catch(e){}})('wd7raatys6vat1uk7ehwrm7g','https://cemainou.rt.md/api/widget/wd7raatys6vat1uk7ehwrm7g.js');</script>
+</body>
+</html>

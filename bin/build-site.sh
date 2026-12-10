@@ -401,7 +401,7 @@ foreach ( array( "header", "footer" ) as $kind ) {
 		$partials[ $kind ][ $l ] = rtrim( rd( $dir . "/partials/" . $kind . "." . $l . ".html" ), "\n" );
 	}
 }
-$nav_keys = array( "home", "security", "privacy", "changelog" );
+$nav_keys = array( "home", "help", "security", "privacy", "changelog" );
 $lang_names = array( "ro" => "Română", "en" => "English" );
 $zip = $dir . "/standalone/biscuitwp-standalone.zip";
 if ( ! preg_match( "/define\( *.CMP_VERSION., *.([0-9.]+(?:-[a-z0-9.]+)?). *\)/", rd( dirname( $updater, 3 ) . "/biscuitwp.php" ), $vm ) ) { fail( "CMP_VERSION not found in biscuitwp.php" ); }

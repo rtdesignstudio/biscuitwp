@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ajutor · BiscuitWP</title>
+<meta name="description" content="Problemele cele mai dese cu BiscuitWP și cum le rezolvi, plus unde ne scrii când nu merge.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/biscuit-192.png">
+<link rel="apple-touch-icon" href="/assets/favicon/biscuit-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<!-- HEADER page=help ro=/ajutor/ en=/en/help/ -->
+<main id="main" class="wrap">
+<h1>Ajutor</h1>
+<p class="lead">Problemele cele mai dese și cum le rezolvi singur, în câteva minute. Dacă nu găsești răspunsul aici, vezi mai jos <a href="#scrie">unde ne scrii</a>.</p>
+
+<h2 id="inainte">Întâi, patru verificări</h2>
+<ol>
+<li><strong>Citește „Ghid” din plugin:</strong> BiscuitWP → Ghid. Fiecare ecran are și un link „Ghid” spre partea lui.</li>
+<li><strong>Verifică site-ul din afară</strong> pe <a href="/">pagina principală</a>: citim până la 10 pagini publice și îți arătăm ce se încarcă înainte de acord.</li>
+<li><strong>Actualizează la ultima versiune:</strong> Module → rândul BiscuitWP → „Caută actualizări”. Ce s-a schimbat e în <a href="/changelog/">Changelog</a>.</li>
+<li><strong>Golește cache-ul paginilor</strong> (pluginul de cache, CDN-ul, serverul) după orice schimbare în BiscuitWP. Paginile din cache păstrează bannerul și scripturile vechi.</li>
+</ol>
+
+<h2 id="probleme">Probleme dese</h2>
+
+<details id="banner-nu-apare"><summary>Bannerul nu apare</summary>
+<ul>
+<li>Deschide site-ul într-o <strong>fereastră privată</strong>. Dacă ai ales deja o dată, bannerul nu mai apare: alegerea e ținută minte în cookie-ul <code>cmp_consent</code>.</li>
+<li><strong>Golește cache-ul paginilor.</strong> O pagină salvată înainte de instalare nu are bannerul.</li>
+<li>Dacă browserul trimite <strong>Global Privacy Control</strong> (de exemplu Brave sau o extensie de confidențialitate), refuzul se aplică singur și bannerul nu se mai arată. Poți opri asta din Setări, la „Respectă semnalul Global Privacy Control (GPC)”.</li>
+<li>În modul <strong>Light</strong>, bannerul e o bară discretă jos, nu o fereastră.</li>
+</ul>
+</details>
+
+<details id="inainte-de-acord"><summary>Un tracker se încarcă înainte de acord</summary>
+<ul>
+<li>Rulează verificarea de pe <a href="/">pagina principală</a> sau din plugin, la Verificare. Raportul spune ce se încarcă și de pe ce pagină.</li>
+<li>Un serviciu cunoscut (Google Analytics, Meta Pixel, Hotjar și altele) se blochează din <strong>Servicii</strong>. Unul care lipsește din listă se adaugă ca <strong>Serviciu personalizat</strong>.</li>
+<li>Un script pus direct în temă primește atributul <code>data-cmp-category="statistics"</code> sau <code>"marketing"</code> și pornește doar după acord. Merge și pe <code>&lt;iframe&gt;</code>. Detalii în <a href="https://github.com/rtdesignstudio/biscuitwp#custom-services-and-data-cmp-category">README</a>.</li>
+<li>Dacă trackerul vine de la alt plugin, verifică dacă acel plugin are propriul mod de consimțământ și oprește-l, ca să nu se bată cap în cap.</li>
+</ul>
+</details>
+
+<details id="fonturi"><summary>Google Fonts, un CDN public sau Gravatar apar în raport</summary>
+<p>Acestea trimit adresa IP a vizitatorului înainte de orice alegere, deci bannerul nu le poate opri. Se rezolvă pe server:</p>
+<ul>
+<li><strong>Google Fonts:</strong> în Setări, la „Localizare Google Fonts”, bifează „Servește Google Fonts local”, salvează, apoi apasă „Localizează fonturile”. Merge în modul Pro, pentru fonturile puse cu <code>&lt;link&gt;</code>. Cele încărcate din fișierele CSS ale temei sau din JavaScript se mută manual în temă.</li>
+<li><strong>Un CDN public</strong> (jsdelivr, unpkg, cdnjs): fișierele se copiază pe serverul site-ului și tema le încarcă de acolo.</li>
+<li><strong>Gravatar:</strong> în WordPress, Setări → Discuții, oprește afișarea avatarelor, sau folosește un plugin de avatare locale.</li>
+</ul>
+</details>
+
+<details id="harta"><summary>Harta Google se încarcă înainte de acord</summary>
+<p>În Servicii, la rândul „Google Maps JavaScript API”, bifează „ține harta până la acord” și salvează. Apoi golește cache-ul paginilor și verifică harta într-o fereastră privată: apare după „Accept”.</p>
+</details>
+
+<details id="statistici"><summary>Statisticile Google arată mai puține vizite</summary>
+<p>E de așteptat: cine refuză nu mai e numărat. În Setări, la „Mod de măsurare”:</p>
+<ul>
+<li><strong>Strict</strong> (implicit): trackerele Google nu se încarcă deloc înainte de acord.</li>
+<li><strong>Advanced:</strong> Google Analytics 4 și Tag Manager se încarcă cu Consent Mode „refuzat” și trimit semnale fără cookie-uri, din care Google estimează vizitele celor care refuză.</li>
+</ul>
+<p>După schimbarea modului, regenerează paginile legale, ca politica de cookie-uri să spună același lucru.</p>
+</details>
+
+<details id="update"><summary>Update-ul nu apare sau apare un avertisment despre update-uri</summary>
+<ul>
+<li>În Module, pe rândul BiscuitWP, apasă „Caută actualizări”.</li>
+<li>Site-urile care blochează cererile spre wordpress.org (un plugin de securitate sau o setare a gazdei) nu primesc update-uri de la niciun plugin. Permite-le, sau descarcă ultima versiune din <a href="https://github.com/rtdesignstudio/biscuitwp/releases/latest">GitHub Releases</a> și urc-o din Module → Adaugă modul nou → Încarcă modul.</li>
+<li>Avertismentul că update-urile nu pot fi verificate înseamnă că pluginul n-a mai putut citi semnătura update-urilor de mult timp. Verifică dacă serverul poate accesa <code>biscuitwp.rt.md</code>; dacă poate și avertismentul rămâne, scrie-ne.</li>
+</ul>
+</details>
+
+<details id="wpml"><summary>Eroare fatală la reactivare, pe un site cu WPML</summary>
+<p>Pe unele site-uri cu WPML, la dezactivarea și reactivarea unui plugin apare o eroare fatală venită din WPML, nu din BiscuitWP. Reîncarcă pagina Module și activează din nou pluginul. Dacă eroarea rămâne, scrie-ne cu mesajul complet.</p>
+</details>
+
+<details id="meta"><summary><span>Cookie-ul <code>_fbp</code> apare înainte de acord</span></summary>
+<p>Pluginul oficial „Meta for WordPress” pune <code>_fbp</code> din server, înainte ca pagina să ajungă în browser. BiscuitWP blochează scriptul Meta, dar nu poate opri un cookie pus de server. Soluția: adaugă pixelul ca Serviciu personalizat în categoria Marketing și dezactivează pluginul Meta. Pierzi evenimentele trimise de pe server (Conversions API).</p>
+</details>
+
+<details id="legale"><summary>Paginile legale nu arată serviciile noi</summary>
+<p>După un update sau după ce adaugi servicii, mergi la Pagini legale și regenerează-le. Tabelul de cookie-uri (<code>[cmp_cookie_table]</code>) se completează din scanare.</p>
+</details>
+
+<details id="redeschide"><summary>Cum își schimbă vizitatorul alegerea</summary>
+<p>Pune în footer un link care redeschide setările: shortcode-ul <code>[cmp_cookie_settings_link]</code>, un link de meniu cu adresa <code>#cmp-settings</code> sau orice element cu atributul <code>data-cmp-settings</code>. Legea cere ca retragerea acordului să fie la fel de ușoară ca acordul.</p>
+</details>
+
+<h2 id="scrie">Unde ne scrii</h2>
+<ul>
+<li><strong>O eroare.</strong> Ceva nu merge cum scrie în ghid: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=bug.yml">raportează pe GitHub</a>.</li>
+<li><strong>O idee.</strong> O funcție nouă sau un serviciu de adăugat în listă: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=idea.yml">propune pe GitHub</a>.</li>
+<li><strong>O întrebare.</strong> Sau detalii pe care nu le vrei publice: <a href="mailto:biscuitwp@in.rt.md">biscuitwp@in.rt.md</a>.</li>
+<li><strong>Securitate.</strong> Niciodată public: vezi <a href="/securitate/">Securitate</a>.</li>
+</ul>
+<p>Pe GitHub totul e public: nu scrie parole, chei sau date ale vizitatorilor. Răspundem în română sau engleză, cât de repede putem. Pluginul e gratuit, la fel și ajutorul, așa că nu avem termene garantate.</p>
+
+<h3 id="ce-sa-scrii">Ce ne ajută să răspundem repede</h3>
+<ul>
+<li>versiunea BiscuitWP, a WordPress și a PHP;</li>
+<li>modul bannerului (Pro sau Light) și, la Pro, modul de măsurare (Strict sau Advanced);</li>
+<li>tema și pluginurile care contează: cache, constructor de pagini, statistici, multilingv;</li>
+<li>adresa unei pagini unde se vede problema și pașii ca s-o vedem și noi;</li>
+<li>o captură de ecran și, pentru scripturi, erorile din consola browserului (F12).</li>
+</ul>
+</main>
+<!-- FOOTER -->
+</body>
+</html>

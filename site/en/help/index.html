@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Help · BiscuitWP</title>
+<meta name="description" content="The most common problems with BiscuitWP and how to fix them, and where to write when something does not work.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/biscuit-192.png">
+<link rel="apple-touch-icon" href="/assets/favicon/biscuit-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<!-- HEADER page=help ro=/ajutor/ en=/en/help/ -->
+<main id="main" class="wrap">
+<h1>Help</h1>
+<p class="lead">The most common problems and how to fix them yourself, in a few minutes. If the answer is not here, see <a href="#write">where to write</a> below.</p>
+
+<h2 id="first">First, four checks</h2>
+<ol>
+<li><strong>Read the guide in the plugin:</strong> BiscuitWP → Guide. Each screen also has a "Guide" link to its own part.</li>
+<li><strong>Check your site from the outside</strong> on the <a href="/en/">home page</a>: we read up to 10 public pages and show what loads before consent.</li>
+<li><strong>Update to the newest version:</strong> Plugins → the BiscuitWP row → "Check for updates". What changed is in the <a href="/changelog/">Changelog</a>.</li>
+<li><strong>Clear the page cache</strong> (the cache plugin, the CDN, the server) after any change in BiscuitWP. Cached pages keep the old banner and the old scripts.</li>
+</ol>
+
+<h2 id="problems">Common problems</h2>
+
+<details id="no-banner"><summary>The banner does not show</summary>
+<ul>
+<li>Open the site in a <strong>private window</strong>. Once you have chosen, the banner does not show again: the choice is kept in the <code>cmp_consent</code> cookie.</li>
+<li><strong>Clear the page cache.</strong> A page saved before the install has no banner.</li>
+<li>If the browser sends <strong>Global Privacy Control</strong> (Brave, or a privacy extension), the refusal applies by itself and the banner does not show. You can turn this off in Settings, under "Respect the Global Privacy Control (GPC) signal".</li>
+<li>In <strong>Light</strong> mode the banner is a discreet bar at the bottom, not a window.</li>
+</ul>
+</details>
+
+<details id="before-consent"><summary>A tracker loads before consent</summary>
+<ul>
+<li>Run the check on the <a href="/en/">home page</a>, or in the plugin under Check. The report says what loads and on which page.</li>
+<li>A known service (Google Analytics, Meta Pixel, Hotjar and more) is blocked from <strong>Services</strong>. One that is not in the list is added as a <strong>Custom service</strong>.</li>
+<li>A script placed directly in the theme gets the attribute <code>data-cmp-category="statistics"</code> or <code>"marketing"</code> and starts only after consent. It works on <code>&lt;iframe&gt;</code> too. Details in the <a href="https://github.com/rtdesignstudio/biscuitwp#custom-services-and-data-cmp-category">README</a>.</li>
+<li>If the tracker comes from another plugin, check whether that plugin has its own consent mode and turn it off, so the two do not fight.</li>
+</ul>
+</details>
+
+<details id="fonts"><summary>Google Fonts, a public CDN or Gravatar show in the report</summary>
+<p>These send the visitor's IP address before any choice, so the banner cannot stop them. The fix is on the server:</p>
+<ul>
+<li><strong>Google Fonts:</strong> in Settings, under "Localize Google Fonts", tick "Serve Google Fonts locally", save, then press "Localize fonts". It works in Pro mode, for fonts added with <code>&lt;link&gt;</code>. Fonts loaded from the theme's CSS files or from JavaScript are moved into the theme by hand.</li>
+<li><strong>A public CDN</strong> (jsdelivr, unpkg, cdnjs): copy the files to the site's server and load them from there in the theme.</li>
+<li><strong>Gravatar:</strong> in WordPress, Settings → Discussion, turn avatars off, or use a local avatars plugin.</li>
+</ul>
+</details>
+
+<details id="map"><summary>The Google map loads before consent</summary>
+<p>In Services, on the "Google Maps JavaScript API" row, tick "hold the map until consent" and save. Then clear the page cache and check the map in a private window: it shows after "Accept".</p>
+</details>
+
+<details id="stats"><summary>Google statistics show fewer visits</summary>
+<p>That is expected: people who refuse are no longer counted. In Settings, under "Measurement mode":</p>
+<ul>
+<li><strong>Strict</strong> (default): Google trackers do not load at all before consent.</li>
+<li><strong>Advanced:</strong> Google Analytics 4 and Tag Manager load with Consent Mode "denied" and send cookieless signals, from which Google estimates the visits of those who refuse.</li>
+</ul>
+<p>After changing the mode, regenerate the legal pages, so the cookie policy says the same thing.</p>
+</details>
+
+<details id="update"><summary>The update does not show, or there is a warning about updates</summary>
+<ul>
+<li>In Plugins, on the BiscuitWP row, press "Check for updates".</li>
+<li>Sites that block requests to wordpress.org (a security plugin or a host setting) get no updates from any plugin. Allow them, or download the newest version from <a href="https://github.com/rtdesignstudio/biscuitwp/releases/latest">GitHub Releases</a> and upload it from Plugins → Add New → Upload Plugin.</li>
+<li>The warning that updates cannot be verified means the plugin has not been able to read the update signature for a long time. Check that the server can reach <code>biscuitwp.rt.md</code>; if it can and the warning stays, write to us.</li>
+</ul>
+</details>
+
+<details id="wpml"><summary>A fatal error on reactivation, on a site with WPML</summary>
+<p>On some sites with WPML, deactivating and reactivating a plugin shows a fatal error that comes from WPML, not from BiscuitWP. Reload the Plugins page and activate the plugin again. If the error stays, write to us with the full message.</p>
+</details>
+
+<details id="meta"><summary><span>The <code>_fbp</code> cookie shows before consent</span></summary>
+<p>The official "Meta for WordPress" plugin sets <code>_fbp</code> from the server, before the page reaches the browser. BiscuitWP blocks the Meta script, but it cannot stop a cookie set by the server. The fix: add the pixel as a Custom service in the Marketing category and deactivate the Meta plugin. You lose the events sent from the server (Conversions API).</p>
+</details>
+
+<details id="legal"><summary>The legal pages do not list the new services</summary>
+<p>After an update, or after you add services, go to Legal pages and regenerate them. The cookie table (<code>[cmp_cookie_table]</code>) is filled from the scan.</p>
+</details>
+
+<details id="reopen"><summary>How a visitor changes their choice</summary>
+<p>Put a link in the footer that reopens the settings: the <code>[cmp_cookie_settings_link]</code> shortcode, a menu link to <code>#cmp-settings</code>, or any element with the <code>data-cmp-settings</code> attribute. The law asks that withdrawing consent be as easy as giving it.</p>
+</details>
+
+<h2 id="write">Where to write</h2>
+<ul>
+<li><strong>A bug.</strong> Something does not work as the guide says: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=bug.yml">report it on GitHub</a>.</li>
+<li><strong>An idea.</strong> A new feature, or a service to add to the list: <a href="https://github.com/rtdesignstudio/biscuitwp/issues/new?template=idea.yml">suggest it on GitHub</a>.</li>
+<li><strong>A question.</strong> Or details you do not want in public: <a href="mailto:biscuitwp@in.rt.md">biscuitwp@in.rt.md</a>.</li>
+<li><strong>Security.</strong> Never in public: see <a href="/en/security/">Security</a>.</li>
+</ul>
+<p>Everything on GitHub is public: do not post passwords, keys or visitors' data. We answer in Romanian or English, as soon as we can. The plugin is free and so is the help, so there are no guaranteed response times.</p>
+
+<h3 id="what-to-include">What helps us answer fast</h3>
+<ul>
+<li>the BiscuitWP, WordPress and PHP versions;</li>
+<li>the banner mode (Pro or Light) and, for Pro, the measurement mode (Strict or Advanced);</li>
+<li>the theme and the plugins that matter: cache, page builder, analytics, multilingual;</li>
+<li>the address of a page where the problem shows, and the steps to see it;</li>
+<li>a screenshot and, for scripts, the errors in the browser console (F12).</li>
+</ul>
+</main>
+<!-- FOOTER -->
+</body>
+</html>
