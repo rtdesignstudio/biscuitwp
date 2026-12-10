@@ -2,7 +2,7 @@
 
 BiscuitWP (fost Consent Manager Pro). Fiecare versiune are o secțiune `## X.Y.Z – AAAA-LL-ZZ`; `bin/release.sh` ia de aici notele din manifestul de update (ultimele 5 versiuni, text simplu).
 
-## Nelansat
+## 1.2.2 – 2026-12-10
 
 - Ghid: secțiunea „Informații pentru suport”, cu versiunile și setările care
   contează pentru o problemă (fără adresa site-ului) și butonul „Copiază”,
