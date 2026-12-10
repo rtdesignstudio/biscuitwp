@@ -126,11 +126,18 @@ class CMP_Guide {
 		return '<code>' . esc_html( $text ) . '</code>';
 	}
 
-	public static function render() {
+	/**
+	 * The Ghid screen. $support: the "Informații pentru suport" text; empty
+	 * (as WordPress calls the page callback) reads it from this site.
+	 */
+	public static function render( $support = '' ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		$titles = self::titles();
+		if ( ! is_string( $support ) || '' === $support ) {
+			$support = class_exists( 'CMP_Support_Info' ) && function_exists( 'wp_get_theme' ) ? CMP_Support_Info::text( CMP_Support_Info::collect() ) : '';
+		}
 		include dirname( __DIR__, 2 ) . '/templates/admin/guide.php';
 	}
 }

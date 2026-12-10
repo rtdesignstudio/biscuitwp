@@ -45,6 +45,7 @@ class CMP_Admin {
 
 		require_once CMP_PATH . 'includes/admin/class-legal-page.php';
 		require_once CMP_PATH . 'includes/admin/class-guide.php';
+		require_once CMP_PATH . 'includes/admin/class-support-info.php';
 		add_action( 'admin_post_cmp_legal', array( 'CMP_Legal_Page', 'handle' ) );
 		add_action( 'admin_post_cmp_dismiss_templates_notice', array( 'CMP_Legal_Page', 'dismiss_templates_notice' ) );
 		add_action( 'admin_post_cmp_dismiss_operator_note', array( 'CMP_Legal_Page', 'dismiss_operator_note' ) );

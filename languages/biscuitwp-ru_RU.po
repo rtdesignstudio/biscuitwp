@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: BiscuitWP\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consent-manager-"
 "pro-public\n"
-"POT-Creation-Date: 2026-11-26T09:05:18+00:00\n"
+"POT-Creation-Date: 2026-12-10T09:05:48+00:00\n"
 "PO-Revision-Date: 2026-11-19 12:25+0000\n"
 "Last-Translator: BiscuitWP\n"
 "Language-Team: ru_RU\n"
@@ -16,8 +16,8 @@ msgstr ""
 "X-Domain: biscuitwp\n"
 
 #. Plugin Name of the plugin
-#: biscuitwp.php includes/admin/class-admin.php:91
-#: includes/admin/class-admin.php:92
+#: biscuitwp.php includes/admin/class-admin.php:92
+#: includes/admin/class-admin.php:93
 msgid "BiscuitWP"
 msgstr "BiscuitWP"
 
@@ -48,51 +48,51 @@ msgstr "RT.md"
 msgid "https://rt.md"
 msgstr "https://rt.md"
 
-#: includes/admin/class-admin.php:69 includes/admin/class-admin.php:99
+#: includes/admin/class-admin.php:70 includes/admin/class-admin.php:100
 #: includes/admin/class-appearance-page.php:756
 #: includes/admin/class-check-page.php:363
 msgid "Setări"
 msgstr "Настройки"
 
-#: includes/admin/class-admin.php:71 includes/admin/class-admin.php:84
+#: includes/admin/class-admin.php:72 includes/admin/class-admin.php:85
 msgid "Caută actualizări"
 msgstr "Проверить обновления"
 
-#: includes/admin/class-admin.php:100
+#: includes/admin/class-admin.php:101
 #: includes/admin/class-settings-page.php:123
 msgid "Aspect"
 msgstr "Оформление"
 
-#: includes/admin/class-admin.php:101
+#: includes/admin/class-admin.php:102
 #: includes/admin/class-audit-list-table.php:16
 msgid "Categorii"
 msgstr "Категории"
 
-#: includes/admin/class-admin.php:102
+#: includes/admin/class-admin.php:103
 #: includes/admin/class-audit-list-table.php:17
 #: includes/admin/class-guide.php:23
 msgid "Servicii"
 msgstr "Сервисы"
 
-#: includes/admin/class-admin.php:103
+#: includes/admin/class-admin.php:104
 msgid "Verificare"
 msgstr "Проверка"
 
-#: includes/admin/class-admin.php:104 includes/admin/class-audit-page.php:43
+#: includes/admin/class-admin.php:105 includes/admin/class-audit-page.php:43
 msgid "Registru consimțăminte"
 msgstr "Реестр согласий"
 
-#: includes/admin/class-admin.php:105 includes/admin/class-guide.php:26
+#: includes/admin/class-admin.php:106 includes/admin/class-guide.php:26
 #: includes/admin/class-settings-page.php:221
 #: includes/admin/class-settings-page.php:351
 msgid "Pagini legale"
 msgstr "Юридические страницы"
 
-#: includes/admin/class-admin.php:106 includes/admin/class-guide.php:71
+#: includes/admin/class-admin.php:107 includes/admin/class-guide.php:71
 msgid "Ghid"
 msgstr "Руководство"
 
-#: includes/admin/class-admin.php:131
+#: includes/admin/class-admin.php:132
 #: includes/admin/class-appearance-page.php:158
 #: includes/admin/class-appearance-page.php:275
 #: includes/admin/class-appearance-page.php:776
@@ -115,7 +115,7 @@ msgstr "Руководство"
 msgid "Acțiune neautorizată."
 msgstr "Действие не разрешено."
 
-#: includes/admin/class-admin.php:160
+#: includes/admin/class-admin.php:161
 msgid ""
 "Biblioteca de servicii (data/services.json) lipsește sau e coruptă. Blocăm "
 "doar Google Analytics, Tag Manager, Meta Pixel, YouTube, Vimeo și Google "
@@ -125,7 +125,7 @@ msgstr ""
 "её не восстановите, блокируются только Google Analytics, Tag Manager, Meta "
 "Pixel, YouTube, Vimeo и Google Maps (переустановите плагин)."
 
-#: includes/admin/class-admin.php:161
+#: includes/admin/class-admin.php:162
 msgid ""
 "Biblioteca de servicii (data/services.json) are erori. Unele servicii pot să "
 "nu fie blocate corect."
@@ -133,7 +133,7 @@ msgstr ""
 "В библиотеке сервисов (data/services.json) есть ошибки. Некоторые сервисы "
 "могут блокироваться неправильно."
 
-#: includes/admin/class-admin.php:162
+#: includes/admin/class-admin.php:163
 #: includes/admin/class-services-page.php:231
 #: includes/admin/class-services-page.php:234
 #: includes/admin/class-services-page.php:641
@@ -142,11 +142,11 @@ msgstr ""
 msgid "BiscuitWP:"
 msgstr "BiscuitWP:"
 
-#: includes/admin/class-admin.php:164
+#: includes/admin/class-admin.php:165
 msgid "Detalii în „Servicii”"
 msgstr "Подробности в разделе «Сервисы»"
 
-#: includes/admin/class-admin.php:187
+#: includes/admin/class-admin.php:188
 msgid ""
 "BiscuitWP: nu am putut verifica update-urile acum. Încearcă din nou mai "
 "târziu."
@@ -154,13 +154,13 @@ msgstr ""
 "BiscuitWP: сейчас не удалось проверить обновления. Повторите попытку позже."
 
 #. translators: %s — current plugin version
-#: includes/admin/class-admin.php:191
+#: includes/admin/class-admin.php:192
 #, php-format
 msgid "BiscuitWP: ai ultima versiune (%s)."
 msgstr "BiscuitWP: у вас последняя версия (%s)."
 
 #. translators: %s — new version number
-#: includes/admin/class-admin.php:197
+#: includes/admin/class-admin.php:198
 #, php-format
 msgid ""
 "BiscuitWP: este disponibilă versiunea %s — folosește „Update now\" din lista "
@@ -309,7 +309,7 @@ msgstr ""
 "Значения, не применимые к текущему режиму (Light или Pro): %d. Остались "
 "сохранённые или, если файл приносит другой стиль, значения этого стиля."
 
-#: includes/admin/class-appearance-page.php:252 templates/admin/guide.php:96
+#: includes/admin/class-appearance-page.php:252 templates/admin/guide.php:112
 msgid "Export și import"
 msgstr "Экспорт и импорт"
 
@@ -412,14 +412,17 @@ msgid "Stil"
 msgstr "Стиль"
 
 #: includes/admin/class-appearance-page.php:341
+#: includes/admin/class-support-info.php:98
 msgid "Minimal"
 msgstr "Минимальный"
 
 #: includes/admin/class-appearance-page.php:342
+#: includes/admin/class-support-info.php:99
 msgid "Brand"
 msgstr "Brand"
 
 #: includes/admin/class-appearance-page.php:343
+#: includes/admin/class-support-info.php:100
 msgid "Prietenos"
 msgstr "Дружелюбный"
 
@@ -2111,7 +2114,9 @@ msgstr "исключение"
 msgid "decide serviciul tău personalizat"
 msgstr "решает ваш собственный сервис"
 
+#. translators: %s: whether the Google map waits for consent
 #: includes/admin/class-services-page.php:45
+#: includes/admin/class-support-info.php:115
 msgid "se încarcă înainte de acord"
 msgstr "загружается до согласия"
 
@@ -2163,7 +2168,7 @@ msgstr "держать карту до согласия"
 msgid "Probează harta după pornire."
 msgstr "После включения проверьте карту."
 
-#: includes/admin/class-services-page.php:124 templates/admin/guide.php:150
+#: includes/admin/class-services-page.php:124 templates/admin/guide.php:166
 msgid "Serviciu personalizat"
 msgstr "Пользовательский сервис"
 
@@ -2330,7 +2335,7 @@ msgstr "Игнорируемые домены (%d)"
 msgid "Nu mai ignora"
 msgstr "Больше не игнорировать"
 
-#: includes/admin/class-services-page.php:341 templates/admin/guide.php:121
+#: includes/admin/class-services-page.php:341 templates/admin/guide.php:137
 msgid "Pluginuri recunoscute"
 msgstr "Распознанные плагины"
 
@@ -2850,6 +2855,99 @@ msgstr ""
 msgid "Regenerează paginile legale."
 msgstr "Создайте юридические страницы заново."
 
+#: includes/admin/class-support-info.php:62
+msgid "da"
+msgstr "да"
+
+#: includes/admin/class-support-info.php:63
+msgid "nu"
+msgstr "нет"
+
+#. translators: 1: BiscuitWP version, 2: update channel (stable or beta), 3: WordPress version, 4: PHP version
+#: includes/admin/class-support-info.php:69
+#, php-format
+msgid "BiscuitWP %1$s (%2$s) · WordPress %3$s · PHP %4$s"
+msgstr "BiscuitWP %1$s (%2$s) · WordPress %3$s · PHP %4$s"
+
+#. translators: 1: child theme name and version, 2: parent theme name and version
+#: includes/admin/class-support-info.php:80
+#, php-format
+msgid "%1$s (părinte %2$s)"
+msgstr "%1$s (родительская %2$s)"
+
+#. translators: %s: theme name and version
+#: includes/admin/class-support-info.php:86
+#, php-format
+msgid "Tema: %s"
+msgstr "Тема: %s"
+
+#. translators: %s: yes or no
+#: includes/admin/class-support-info.php:88
+#, php-format
+msgid "Multisite: %s"
+msgstr "Мультисайт: %s"
+
+#. translators: %s: site locale, e.g. ro_RO
+#: includes/admin/class-support-info.php:90
+#, php-format
+msgid "Limba site-ului: %s"
+msgstr "Язык сайта: %s"
+
+#: includes/admin/class-support-info.php:95
+msgid "Banner: Light"
+msgstr "Баннер: Light"
+
+#. translators: %s: banner style name
+#: includes/admin/class-support-info.php:107
+#, php-format
+msgid "Banner: Pro, stil %s"
+msgstr "Баннер: Pro, стиль %s"
+
+#. translators: %s: Strict or Advanced
+#: includes/admin/class-support-info.php:109
+#, php-format
+msgid "Măsurare: %s"
+msgstr "Измерение: %s"
+
+#. translators: %s: whether the Google map waits for consent
+#: includes/admin/class-support-info.php:115
+#, php-format
+msgid "Harta Google: %s"
+msgstr "Карта Google: %s"
+
+#. translators: %s: whether the Google map waits for consent
+#: includes/admin/class-support-info.php:115
+msgid "ținută până la acord"
+msgstr "ждёт согласия"
+
+#. translators: %s: yes or no
+#: includes/admin/class-support-info.php:119
+#, php-format
+msgid "Fonturi locale: %s"
+msgstr "Локальные шрифты: %s"
+
+#. translators: %s: yes or no
+#: includes/admin/class-support-info.php:121
+#, php-format
+msgid "GPC: %s"
+msgstr "GPC: %s"
+
+#: includes/admin/class-support-info.php:125
+msgid "niciunul"
+msgstr "нет"
+
+#. translators: %s: comma-separated plugin names, or "niciunul"
+#: includes/admin/class-support-info.php:129
+#, php-format
+msgid "Recunoscute: %s"
+msgstr "Распознанные: %s"
+
+#. translators: %s: comma-separated plugin names, or "niciunul"
+#: includes/admin/class-support-info.php:131
+#, php-format
+msgid "Cache și multilingv: %s"
+msgstr "Кэш и мультиязычность: %s"
+
 #. translators: %s: the current folder, e.g. plugins/consent-manager-pro
 #: includes/class-migrate-folder.php:216 includes/class-migrate-folder.php:224
 #: includes/class-migrate-folder.php:233 includes/class-migrate-folder.php:259
@@ -3149,18 +3247,50 @@ msgstr ""
 "На каждом экране плагина вверху есть ссылка «Руководство». Она ведёт прямо к "
 "разделу об этом экране."
 
-#: templates/admin/guide.php:37
+#: templates/admin/guide.php:38
+msgid "Informații pentru suport"
+msgstr "Информация для поддержки"
+
+#: templates/admin/guide.php:40
+msgid ""
+"Lipește-le în raportul de pe GitHub sau în mailul către suport. Nu conțin "
+"adresa site-ului."
+msgstr ""
+"Вставьте её в отчёт на GitHub или в письмо в поддержку. Адреса сайта в ней "
+"нет."
+
+#: templates/admin/guide.php:41
+msgid "Ce verifici înainte să ne scrii:"
+msgstr "Что проверить, прежде чем писать нам:"
+
+#: templates/admin/guide.php:42
+msgid "Ajutor"
+msgstr "Помощь"
+
+#: templates/admin/guide.php:46
+msgid "Copiat."
+msgstr "Скопировано."
+
+#: templates/admin/guide.php:46
+msgid "Textul e selectat: apasă Ctrl+C (pe Mac, Cmd+C)."
+msgstr "Текст выделен: нажмите Ctrl+C (на Mac — Cmd+C)."
+
+#: templates/admin/guide.php:46
+msgid "Copiază"
+msgstr "Копировать"
+
+#: templates/admin/guide.php:53
 msgid "Cuprins"
 msgstr "Содержание"
 
-#: templates/admin/guide.php:48
+#: templates/admin/guide.php:64
 msgid "Cinci pași pentru un site care cere acord corect. Fă-i în ordine."
 msgstr ""
 "Пять шагов к сайту, который правильно запрашивает согласие. Выполните их по "
 "порядку."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:50
+#: templates/admin/guide.php:66
 #, php-format
 msgid ""
 "%1$sSetări%2$s: alege „Mod afișare”. Pentru majoritatea site-urilor, Pro. "
@@ -3172,7 +3302,7 @@ msgstr ""
 "«Режим измерения» — Strict. Нажмите «Сохранить настройки»."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:51
+#: templates/admin/guide.php:67
 #, php-format
 msgid ""
 "%1$sServicii%2$s: uită-te la lista „Găsite pe site”. Pluginul scanează "
@@ -3184,7 +3314,7 @@ msgstr ""
 "в нём есть всё, что, как вы знаете, использует сайт."
 
 #. translators: %1$s, %2$s: link to the Pagini legale screen
-#: templates/admin/guide.php:52
+#: templates/admin/guide.php:68
 #, php-format
 msgid ""
 "%1$sPagini legale%2$s: completează „Datele operatorului”, apoi apasă "
@@ -3198,7 +3328,7 @@ msgstr ""
 "черновик: прочитайте её и опубликуйте из редактора."
 
 #. translators: 1: the shortcode, 2: the menu link URL
-#: templates/admin/guide.php:53
+#: templates/admin/guide.php:69
 #, php-format
 msgid ""
 "Pune în footer linkul „Setări cookie”: shortcode-ul %1$s sau un link de "
@@ -3209,7 +3339,7 @@ msgstr ""
 "URL %2$s. Через неё посетитель меняет или отзывает согласие."
 
 #. translators: 1: the shortcode, 2: the menu link URL
-#: templates/admin/guide.php:54
+#: templates/admin/guide.php:70
 msgid ""
 "În modul Pro, dacă linkul lipsește de pe pagina principală, ecranul Setări "
 "arată avertismentul „Lipsește linkul „Setări cookie””. În loc de link poți "
@@ -3222,7 +3352,7 @@ msgstr ""
 "открытие» (только в Pro), но ссылка в подвале — рекомендуемый вариант."
 
 #. translators: %1$s, %2$s: link to the Verificare screen; %3$s, %4$s: link to the "Cum verifici blocarea" section
-#: templates/admin/guide.php:55
+#: templates/admin/guide.php:71
 #, php-format
 msgid ""
 "%1$sVerificare%2$s: apasă „Verifică în browser”. Nicio pagină nu trebuie să "
@@ -3234,12 +3364,12 @@ msgstr ""
 "прочитать. Если страница красная, прочитайте раздел %3$sКак проверить "
 "блокировку%4$s."
 
-#: templates/admin/guide.php:57
+#: templates/admin/guide.php:73
 msgid "Secțiunile de mai jos explică fiecare pas pe larg."
 msgstr "Разделы ниже подробно объясняют каждый шаг."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:63
+#: templates/admin/guide.php:79
 #, php-format
 msgid ""
 "Modurile se aleg în %1$sSetări%2$s. Sunt două alegeri: Pro sau Light („Mod "
@@ -3249,11 +3379,11 @@ msgstr ""
 "Light («Режим отображения»), затем, в Pro, Strict или Advanced («Режим "
 "измерения»)."
 
-#: templates/admin/guide.php:65
+#: templates/admin/guide.php:81
 msgid "Pro sau Light"
 msgstr "Pro или Light"
 
-#: templates/admin/guide.php:66
+#: templates/admin/guide.php:82
 msgid ""
 "Pro afișează un banner cu butoane de acceptare, de refuz și de alegere pe "
 "categorii. Pluginul ține minte alegerea vizitatorului și o scrie în "
@@ -3264,7 +3394,7 @@ msgstr ""
 "Плагин запоминает выбор посетителя и записывает его в реестр. Выберите Pro, "
 "если используете статистику, рекламу, чат или встроенное видео."
 
-#: templates/admin/guide.php:67
+#: templates/admin/guide.php:83
 msgid ""
 "Dacă browserul vizitatorului trimite semnalul Global Privacy Control (GPC), "
 "pluginul înregistrează automat refuzul („Doar cele necesare”) și nu mai "
@@ -3280,7 +3410,7 @@ msgstr ""
 "Control (GPC)» (включена по умолчанию); тогда посетители с GPC видят баннер, "
 "как все остальные."
 
-#: templates/admin/guide.php:68
+#: templates/admin/guide.php:84
 msgid ""
 "Light afișează doar o bară informativă. Nu cere acord și nu pune cookie-uri. "
 "De aceea serviciile care cer acord sunt blocate permanent: Google Analytics, "
@@ -3294,7 +3424,7 @@ msgstr ""
 "остальные не работают совсем, кроме отмеченных вами исключений. Видео и "
 "карты загружаются, только если посетитель нажмёт «Загрузить контент»."
 
-#: templates/admin/guide.php:69
+#: templates/admin/guide.php:85
 msgid ""
 "Alege Light pentru un site de prezentare fără tracking. Dacă în Light "
 "pluginul găsește scripturi de tracking pe site, ecranul Setări te "
@@ -3304,11 +3434,11 @@ msgstr ""
 "плагин найдёт на сайте скрипты отслеживания, экран «Настройки» вас "
 "предупредит."
 
-#: templates/admin/guide.php:71
+#: templates/admin/guide.php:87
 msgid "Strict sau Advanced"
 msgstr "Strict или Advanced"
 
-#: templates/admin/guide.php:72
+#: templates/admin/guide.php:88
 msgid ""
 "„Mod de măsurare” contează doar în modul Pro, cu blocarea scripturilor "
 "pornită."
@@ -3316,7 +3446,7 @@ msgstr ""
 "«Режим измерения» имеет значение только в режиме Pro при включённой "
 "блокировке скриптов."
 
-#: templates/admin/guide.php:73
+#: templates/admin/guide.php:89
 msgid ""
 "Strict: serviciile blocate nu se încarcă deloc înainte de acord. Google nu "
 "primește nimic de la vizitatorii care refuză, deci statisticile arată mai "
@@ -3326,7 +3456,7 @@ msgstr ""
 "ничего не получает от посетителей, которые отказались, поэтому статистика "
 "показывает меньше посещений. Это рекомендуемый выбор."
 
-#: templates/admin/guide.php:74
+#: templates/admin/guide.php:90
 msgid ""
 "Advanced: Google Analytics 4 și Tag Manager se încarcă de la început, cu "
 "Consent Mode pe „refuzat”. Fără acord, Google primește ping-uri fără cookie-"
@@ -3338,7 +3468,7 @@ msgstr ""
 "и оценивает посещения тех, кто отказался. Что вы получаете: более полную "
 "статистику."
 
-#: templates/admin/guide.php:75
+#: templates/admin/guide.php:91
 msgid ""
 "În Advanced, Google Ads (AW-), Floodlight (DC-), vechiul Universal Analytics "
 "și celelalte servicii rămân blocate până la acord. Tag Manager poate încărca "
@@ -3349,7 +3479,7 @@ msgstr ""
 "загружать и другие теги: проверьте в Tag Manager, что они учитывают Consent "
 "Mode."
 
-#: templates/admin/guide.php:76
+#: templates/admin/guide.php:92
 msgid ""
 "Ce riști: Google primește adresa IP și datele browserului înainte de acord. "
 "E o zonă gri în Moldova (Legea 72/2025, art. 116) și în UE. De aceea "
@@ -3359,7 +3489,7 @@ msgstr ""
 "серая зона в Молдове (Закон 72/2025, ст. 116) и в ЕС. Поэтому Advanced "
 "включается, только когда вы отметите подтверждение под этим вариантом."
 
-#: templates/admin/guide.php:77
+#: templates/admin/guide.php:93
 msgid ""
 "Ce spune textul legal: în Advanced, dacă pe site s-au găsit Google Analytics "
 "sau Tag Manager (sau dacă site-ul nu a fost încă scanat), Politica de cookie-"
@@ -3375,7 +3505,7 @@ msgstr ""
 "напомнит об этом сообщением."
 
 #. translators: %1$s, %2$s: link to the Aspect screen
-#: templates/admin/guide.php:83
+#: templates/admin/guide.php:99
 #, php-format
 msgid ""
 "Cum arată bannerul se alege în %1$sAspect%2$s: stilul, culorile, tema, "
@@ -3393,7 +3523,7 @@ msgstr ""
 "старые тексты баннера становятся текстами текущего языка сайта, а остальные "
 "языки используют тексты по умолчанию, пока вы их не заполните."
 
-#: templates/admin/guide.php:85
+#: templates/admin/guide.php:101
 msgid ""
 "Stilul dă forma (Minimal, Brand, Prietenos): colțurile, umbra, lățimea, "
 "butoanele și animația. Brand e aspectul de până acum. Când schimbi stilul, "
@@ -3404,7 +3534,7 @@ msgstr ""
 "кнопки и анимацию. Brand — прежний вид. При смене стиля эти значения "
 "возвращаются к значениям нового стиля, и экран заранее предупреждает об этом."
 
-#: templates/admin/guide.php:86
+#: templates/admin/guide.php:102
 msgid ""
 "Culorile se aleg separat: o paletă, culorile temei sau un accent propriu. "
 "Pentru accent, ecranul arată contrastul și, sub 4,5:1, propune nuanța cea "
@@ -3414,7 +3544,7 @@ msgstr ""
 "экран показывает контраст и при значении ниже 4,5:1 предлагает ближайший "
 "хорошо читаемый оттенок."
 
-#: templates/admin/guide.php:87
+#: templates/admin/guide.php:103
 msgid ""
 "Tema: Luminos, Întunecat, Automat (după setarea dispozitivului) sau „Ca site-"
 "ul” (după o clasă a temei pe html sau body)."
@@ -3422,7 +3552,7 @@ msgstr ""
 "Тема: Светлая, Тёмная, Автоматически (по настройке устройства) или «Как на "
 "сайте» (по классу темы на html или body)."
 
-#: templates/admin/guide.php:88
+#: templates/admin/guide.php:104
 msgid ""
 "„Accept” și „Refuz” arată mereu la fel, indiferent de setări și de CSS-ul "
 "propriu. Nu există acord prin derulare, iar categoriile nu sunt bifate din "
@@ -3432,7 +3562,7 @@ msgstr ""
 "любом своём CSS. Согласия прокруткой нет, и ни одна категория не отмечена "
 "заранее."
 
-#: templates/admin/guide.php:89
+#: templates/admin/guide.php:105
 msgid ""
 "Excluderile opresc doar deschiderea automată a bannerului pe acele pagini. "
 "Blocarea rămâne activă."
@@ -3440,13 +3570,13 @@ msgstr ""
 "Исключения только не дают баннеру открыться самому на этих страницах. "
 "Блокировка продолжает действовать."
 
-#: templates/admin/guide.php:90
+#: templates/admin/guide.php:106
 msgid ""
 "În modul Light, câmpurile care nu se aplică cardului Light sunt dezactivate."
 msgstr ""
 "В режиме Light поля, которые не применяются к карточке Light, отключены."
 
-#: templates/admin/guide.php:91
+#: templates/admin/guide.php:107
 msgid ""
 "Fără WPML sau Polylang, textele bannerului se scriu pe limbi (RO, RU, EN). "
 "Cu unul dintre ele, scrii textele de bază și le traduci în pluginul de "
@@ -3455,11 +3585,11 @@ msgstr ""
 "Без WPML или Polylang тексты баннера пишутся по языкам (RO, RU, EN). С одним "
 "из них вы пишете базовые тексты и переводите их в плагине переводов."
 
-#: templates/admin/guide.php:93
+#: templates/admin/guide.php:109
 msgid "Imagine în banner"
 msgstr "Изображение в баннере"
 
-#: templates/admin/guide.php:94
+#: templates/admin/guide.php:110
 msgid ""
 "Din Aspect, la „Imagine”, alegi un biscuit gata făcut sau o imagine din "
 "biblioteca media (PNG sau WebP, cu fundal transparent). Stă într-un colț de "
@@ -3476,7 +3606,7 @@ msgstr ""
 "Изображения с другого домена (например, с CDN) не показываются, чтобы данные "
 "не уходили до согласия."
 
-#: templates/admin/guide.php:97
+#: templates/admin/guide.php:113
 msgid ""
 "Ai făcut aspectul pe un site și îl vrei pe altul? „Exportă aspectul salvat” "
 "descarcă un fișier .json cu aspectul salvat, textele bannerului și CSS-ul "
@@ -3492,7 +3622,7 @@ msgstr ""
 "форме, тоже не попадает. Исключения, настройки, сервисы и данные оператора "
 "не экспортируются, потому что они относятся к конкретному сайту."
 
-#: templates/admin/guide.php:98
+#: templates/admin/guide.php:114
 msgid ""
 "„Importă dintr-un fișier” citește fișierul (cel mult 256 KB), îl curăță ca "
 "la o salvare, inclusiv CSS-ul propriu, și deschide formularul completat cu "
@@ -3505,7 +3635,7 @@ msgstr ""
 "как это будет выглядеть, а «Сохранить оформление» применит значения. До "
 "этого сайт остаётся прежним."
 
-#: templates/admin/guide.php:99
+#: templates/admin/guide.php:115
 msgid ""
 "Ce lipsește din fișier păstrează valoarea curentă, iar cheile necunoscute "
 "sunt ignorate și numărate într-un mesaj. Un fișier din altă sursă, stricat "
@@ -3518,11 +3648,11 @@ msgstr ""
 "указанием причины. С WPML или Polylang тексты не импортируются: их переводят "
 "в плагине перевода."
 
-#: templates/admin/guide.php:101
+#: templates/admin/guide.php:117
 msgid "CSS propriu și variabile"
 msgstr "Свой CSS и переменные"
 
-#: templates/admin/guide.php:102
+#: templates/admin/guide.php:118
 msgid ""
 "CSS-ul propriu se adaugă după CSS-ul bannerului. La salvare, pluginul "
 "elimină @import, adresele spre alte site-uri și regulile care ar putea "
@@ -3535,7 +3665,7 @@ msgstr ""
 "показывает, что удалил."
 
 #. translators: 1: .cmp, 2: .cmp-light, 3: example rule
-#: templates/admin/guide.php:103
+#: templates/admin/guide.php:119
 #, php-format
 msgid ""
 "Cel mai simplu e să schimbi variabilele, pe %1$s (sau pe %2$s în modul "
@@ -3544,12 +3674,12 @@ msgstr ""
 "Проще всего менять переменные на %1$s (или на %2$s в режиме Light), например "
 "%3$s. Доступные переменные:"
 
-#: templates/admin/guide.php:115
+#: templates/admin/guide.php:131
 msgid "Biblioteca"
 msgstr "Библиотека"
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:116
+#: templates/admin/guide.php:132
 #, php-format
 msgid ""
 "Pluginul recunoaște singur serviciile din bibliotecă: Google Analytics, Meta "
@@ -3561,7 +3691,7 @@ msgstr ""
 "«Вся библиотека» на экране %1$sСервисы%2$s."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:117
+#: templates/admin/guide.php:133
 msgid ""
 "„Găsite pe site” arată serviciile din ultima scanare. Pluginul rescanează "
 "site-ul o dată pe zi și după fiecare salvare a setărilor sau a serviciilor. "
@@ -3571,7 +3701,7 @@ msgstr ""
 "пересканирует сайт раз в день и после каждого сохранения настроек или "
 "сервисов. «Пересканировать» сразу запускает новое сканирование."
 
-#: templates/admin/guide.php:118
+#: templates/admin/guide.php:134
 msgid ""
 "La fiecare serviciu poți schimba categoria de acord. Bifa „nu bloca "
 "(excepție)” îl lasă să se încarce fără acord. Folosește-o doar pentru unelte "
@@ -3583,7 +3713,7 @@ msgstr ""
 "Используйте его только для инструментов, которые не устанавливают cookie и "
 "не отслеживают посетителя, например для статистики без cookie."
 
-#: templates/admin/guide.php:119
+#: templates/admin/guide.php:135
 msgid ""
 "Scanarea vede doar ce e în HTML-ul paginii. Ce adaugă ulterior Google Tag "
 "Manager sau alt JavaScript trebuie controlat din Tag Manager, cu Consent "
@@ -3593,7 +3723,7 @@ msgstr ""
 "добавляет Google Tag Manager или другой JavaScript, нужно контролировать в "
 "Tag Manager через Consent Mode."
 
-#: templates/admin/guide.php:122
+#: templates/admin/guide.php:138
 msgid ""
 "La „Găsite pe site”, ecranul Servicii arată și pluginurile pe care BiscuitWP "
 "le recunoaște: Site Kit, MonsterInsights, PixelYourSite, WooCommerce și "
@@ -3626,7 +3756,7 @@ msgstr ""
 "указанного в нём домена или адреса. Остальное остаётся за сервисом из "
 "библиотеки."
 
-#: templates/admin/guide.php:123
+#: templates/admin/guide.php:139
 msgid ""
 "PixelYourSite are o legătură proprie, activă doar cât blocarea e pornită. "
 "Scriptul lui rămâne în așteptare până la acordul pentru categoria lui Meta "
@@ -3642,7 +3772,7 @@ msgstr ""
 "принимает только статистику, не получает через PixelYourSite ничего: "
 "измеряется меньше, но никогда не больше нужного."
 
-#: templates/admin/guide.php:124
+#: templates/admin/guide.php:140
 msgid ""
 "La WooCommerce, coșul, plata și formularele nu sunt atinse. Când blocarea e "
 "pornită, atribuirea comenzilor (cookie-urile sbjs_* și sursa salvată cu "
@@ -3656,11 +3786,11 @@ msgstr ""
 "остаётся выключенной. Если активен плагин WP Consent API, WooCommerce сам "
 "читает согласие, а связка ничего не делает."
 
-#: templates/admin/guide.php:125
+#: templates/admin/guide.php:141
 msgid "Limitele acestor legături, pe scurt:"
 msgstr "Ограничения этих связок, коротко:"
 
-#: templates/admin/guide.php:127
+#: templates/admin/guide.php:143
 msgid ""
 "Un optimizator care lipește scripturile într-un singur fișier poate ascunde "
 "scriptul PixelYourSite. Atunci legătura nu-l mai găsește și nu-l poate ține "
@@ -3670,7 +3800,7 @@ msgstr ""
 "PixelYourSite. Тогда связка его не находит и не может удержать. "
 "PixelYourSite Pro не связан."
 
-#: templates/admin/guide.php:128
+#: templates/admin/guide.php:144
 msgid ""
 "La retragerea acordului, ce pleacă de pe server se oprește pe loc, dar "
 "pixelii deja porniți în pagină merg până la pagina următoare, ca orice "
@@ -3680,7 +3810,7 @@ msgstr ""
 "пиксели, уже запущенные на странице, работают до следующей страницы, как "
 "любой скрипт. В WooCommerce cookie sbjs_* сайта удаляются."
 
-#: templates/admin/guide.php:129
+#: templates/admin/guide.php:145
 msgid ""
 "Unde PixelYourSite e legat, el nu mai pornește sesiunea PHP fără acord. Fără "
 "sesiune, răspunsul paginii nu mai primește antetul no-store pe care îl punea "
@@ -3692,7 +3822,7 @@ msgstr ""
 "который добавляла сессия, поэтому такие страницы теперь могут храниться в "
 "кеше сервера или CDN."
 
-#: templates/admin/guide.php:130
+#: templates/admin/guide.php:146
 msgid ""
 "După update, golește cache-ul paginilor: o pagină veche din cache nu are "
 "legăturile noi."
@@ -3701,7 +3831,7 @@ msgstr ""
 "связок."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:132
+#: templates/admin/guide.php:148
 #, php-format
 msgid ""
 "Dovada că ceva nu pornește înainte de acord e „Verifică în browser”, din "
@@ -3716,11 +3846,11 @@ msgstr ""
 "после каждого обновления связанного плагина: если тот изменит названия своих "
 "фильтров или скриптов, из PHP этого не видно."
 
-#: templates/admin/guide.php:134
+#: templates/admin/guide.php:150
 msgid "Harta Google din temă"
 msgstr "Карта Google в теме"
 
-#: templates/admin/guide.php:135
+#: templates/admin/guide.php:151
 msgid ""
 "Hărțile puse ca iframe sunt blocate ca orice conținut încorporat. Multe teme "
 "pornesc însă harta cu un script Google (Maps JavaScript API). Dacă l-am "
@@ -3734,7 +3864,7 @@ msgstr ""
 "JavaScript API» в разделе «Сервисы» есть переключатель «держать карту до "
 "согласия». На существующих сайтах он выключен, на новых установках включён."
 
-#: templates/admin/guide.php:136
+#: templates/admin/guide.php:152
 msgid ""
 "Cât e pornit, în locul hărții apare un chenar cu „Încarcă harta”. Clicul dă "
 "acordul pentru categoria serviciului și reîncarcă pagina. Dacă vizitatorul "
@@ -3747,7 +3877,7 @@ msgstr ""
 "страницу. В режиме Light кнопки нет. После включения проверьте карту без "
 "согласия и с согласием."
 
-#: templates/admin/guide.php:138
+#: templates/admin/guide.php:154
 msgid ""
 "Scriptul de hartă adăugat de alt JavaScript, de un plugin de hărți sau lipit "
 "într-un singur fișier de un optimizator nu e prins."
@@ -3755,7 +3885,7 @@ msgstr ""
 "Скрипт карты, добавленный другим JavaScript, плагином карт или объединённый "
 "оптимизатором в один файл, не перехватывается."
 
-#: templates/admin/guide.php:139
+#: templates/admin/guide.php:155
 msgid ""
 "Fără acord, codul temei primește o hartă goală: un formular care caută "
 "adrese la Google nu găsește nimic până la acord, dar restul lui merge. Dacă "
@@ -3768,7 +3898,7 @@ msgstr ""
 "нужны настоящие значения карты, может появиться «NaN» или пустой список. "
 "Если карта связана с оплатой или важной формой, проверьте и этот шаг."
 
-#: templates/admin/guide.php:140
+#: templates/admin/guide.php:156
 msgid ""
 "Dacă scriptul Google e în același bloc cu alt cod, tot blocul poate aștepta. "
 "Chrome poate refuza scriptul pe conexiuni foarte lente; atunci harta nu "
@@ -3778,22 +3908,22 @@ msgstr ""
 "ждать. На очень медленных соединениях Chrome может отклонить скрипт, тогда "
 "при этом посещении карта не появится."
 
-#: templates/admin/guide.php:141
+#: templates/admin/guide.php:157
 msgid ""
 "Un serviciu personalizat cu acest domeniu câștigă: el decide, nu comutatorul."
 msgstr ""
 "Пользовательский сервис с этим доменом имеет приоритет: решает он, а не "
 "переключатель."
 
-#: templates/admin/guide.php:142
+#: templates/admin/guide.php:158
 msgid "După ce pornești sau oprești comutatorul, golește cache-ul paginilor."
 msgstr "После включения или выключения переключателя очистите кеш страниц."
 
-#: templates/admin/guide.php:145
+#: templates/admin/guide.php:161
 msgid "Domenii necunoscute și emailul"
 msgstr "Неизвестные домены и письмо"
 
-#: templates/admin/guide.php:146
+#: templates/admin/guide.php:162
 msgid ""
 "Scanarea de pe server caută și domeniile terțe care încarcă un script sau un "
 "iframe și nu aparțin niciunui serviciu, din bibliotecă sau personalizat. Ele "
@@ -3813,7 +3943,7 @@ msgstr ""
 "игнорировать» возвращает его."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:147
+#: templates/admin/guide.php:163
 #, php-format
 msgid ""
 "Prima scanare completă după update, făcută de cron împreună cu sitemap-ul, "
@@ -3844,7 +3974,7 @@ msgstr ""
 "заменяет прежний и не включает письмо администратору: экран сообщает об этом."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:148
+#: templates/admin/guide.php:164
 msgid ""
 "Scanarea nu vede ce adaugă JavaScript după încărcarea paginii sau Tag "
 "Manager: pentru asta folosește „Verifică în browser”. Dacă pe site nu "
@@ -3859,7 +3989,7 @@ msgstr ""
 "Письмо отправляется только с вашего сайта, через wp_mail. Нам ничего не "
 "отправляется."
 
-#: templates/admin/guide.php:151
+#: templates/admin/guide.php:167
 msgid ""
 "Dacă un serviciu lipsește din bibliotecă, apasă „+ Adaugă serviciu” la "
 "„Servicii personalizate” și completează:"
@@ -3867,15 +3997,15 @@ msgstr ""
 "Если сервиса нет в библиотеке, нажмите «+ Добавить сервис» в разделе "
 "«Пользовательские сервисы» и заполните:"
 
-#: templates/admin/guide.php:153
+#: templates/admin/guide.php:169
 msgid "Nume: numele serviciului, așa cum îl văd vizitatorii."
 msgstr "Название: имя сервиса, как его видят посетители."
 
-#: templates/admin/guide.php:154
+#: templates/admin/guide.php:170
 msgid "Categorie: categoria de acord de care depinde serviciul."
 msgstr "Категория: категория согласия, от которой зависит сервис."
 
-#: templates/admin/guide.php:155
+#: templates/admin/guide.php:171
 msgid ""
 "Domenii (unul pe rând): pluginul blochează până la acord scripturile și "
 "iframe-urile de pe aceste domenii."
@@ -3883,7 +4013,7 @@ msgstr ""
 "Домены (по одному в строке): плагин блокирует до согласия скрипты и iframe с "
 "этих доменов."
 
-#: templates/admin/guide.php:156
+#: templates/admin/guide.php:172
 msgid ""
 "Cookie-uri: numele, durata și scopul fiecărui cookie. Apar în tabelul din "
 "Politica de cookie-uri."
@@ -3891,7 +4021,7 @@ msgstr ""
 "Файлы cookie: название, срок и цель каждого cookie. Они появляются в таблице "
 "в Политике использования файлов cookie."
 
-#: templates/admin/guide.php:157
+#: templates/admin/guide.php:173
 msgid ""
 "Script (opțional): cod care rulează doar după acord. Câmpul apare doar "
 "pentru administratorii care au dreptul de a adăuga cod (unfiltered_html)."
@@ -3900,7 +4030,7 @@ msgstr ""
 "видят только администраторы, у которых есть право добавлять код "
 "(unfiltered_html)."
 
-#: templates/admin/guide.php:159
+#: templates/admin/guide.php:175
 msgid ""
 "Apoi apasă „Salvează serviciile”. Domeniul site-ului tău nu poate fi "
 "domeniul unui serviciu, pentru că ar bloca site-ul însuși."
@@ -3908,12 +4038,12 @@ msgstr ""
 "Затем нажмите «Сохранить сервисы». Домен вашего сайта не может быть доменом "
 "сервиса, потому что тогда заблокировался бы сам сайт."
 
-#: templates/admin/guide.php:161
+#: templates/admin/guide.php:177
 msgid "Scripturi proprii: atributul data-cmp-category"
 msgstr "Собственные скрипты: атрибут data-cmp-category"
 
 #. translators: %s: the data-cmp-category attribute
-#: templates/admin/guide.php:162
+#: templates/admin/guide.php:178
 #, php-format
 msgid ""
 "Ai un script pus în temă sau într-un plugin, pe care pluginul nu îl "
@@ -3922,7 +4052,7 @@ msgstr ""
 "У вас есть скрипт в теме или в плагине, который плагин не распознаёт? "
 "Добавьте ему атрибут %s со slug категории:"
 
-#: templates/admin/guide.php:164
+#: templates/admin/guide.php:180
 msgid ""
 "Scriptul nu rulează până când vizitatorul acceptă categoria. Atributul merge "
 "la fel pe un iframe."
@@ -3931,7 +4061,7 @@ msgstr ""
 "работает на iframe."
 
 #. translators: %1$s, %2$s: link to the Categorii screen; %3$s, %4$s, %5$s: category slugs
-#: templates/admin/guide.php:165
+#: templates/admin/guide.php:181
 #, php-format
 msgid ""
 "Slug-urile sunt pe ecranul %1$sCategorii%2$s. Implicit: %3$s, %4$s și %5$s. "
@@ -3943,7 +4073,7 @@ msgstr ""
 "плагин не понимает, блокирует скрипт, чтобы ничего не проскочило."
 
 #. translators: %1$s, %2$s: link to the Categorii screen; %3$s, %4$s, %5$s: category slugs
-#: templates/admin/guide.php:166
+#: templates/admin/guide.php:182
 msgid ""
 "Atributul contează doar când blocarea e activă: în Pro, cu „Blochează "
 "scripturile de tracking până la consimțământ” bifat; în Light, mereu."
@@ -3951,11 +4081,11 @@ msgstr ""
 "Атрибут работает, только когда блокировка активна: в Pro — при отмеченном "
 "«Блокировать скрипты отслеживания до согласия», в Light — всегда."
 
-#: templates/admin/guide.php:168
+#: templates/admin/guide.php:184
 msgid "„Încarcă mereu” la embed-uri"
 msgstr "«Загружать всегда» у встроенного контента"
 
-#: templates/admin/guide.php:169
+#: templates/admin/guide.php:185
 msgid ""
 "Până la acord, video-urile YouTube și Vimeo, hărțile Google Maps și iframe-"
 "urile serviciilor tale apar ca un bloc cu butonul „Încarcă conținutul”. El "
@@ -3965,7 +4095,7 @@ msgstr ""
 "показываются как блок с кнопкой «Загрузить контент». Она загружает только "
 "этот контент и только на текущей странице."
 
-#: templates/admin/guide.php:170
+#: templates/admin/guide.php:186
 msgid ""
 "Butonul „Încarcă mereu” ține minte alegerea pentru acel serviciu, pe tot "
 "site-ul, fără să accepte toată categoria. Alegerea se scrie în registru ca "
@@ -3975,7 +4105,7 @@ msgstr ""
 "не принимая всю категорию. Выбор записывается в реестр как «Сервис разрешён "
 "(«Загружать всегда»)»."
 
-#: templates/admin/guide.php:171
+#: templates/admin/guide.php:187
 msgid ""
 "Vizitatorul retrage alegerea din „Setări cookie”, din lista serviciilor "
 "încărcate mereu. „Încarcă mereu” nu există în modul Light, pentru că Light "
@@ -3985,7 +4115,7 @@ msgstr ""
 "загружаются всегда. В режиме Light «Загружать всегда» нет, потому что Light "
 "не устанавливает cookie."
 
-#: templates/admin/guide.php:172
+#: templates/admin/guide.php:188
 msgid ""
 "„Încarcă mereu” apare doar la conținutul unui serviciu din bibliotecă sau al "
 "unui serviciu personalizat, nu și la un iframe marcat cu atributul data-cmp-"
@@ -3995,15 +4125,15 @@ msgstr ""
 "пользовательского сервиса, но не у iframe, отмеченного атрибутом data-cmp-"
 "category."
 
-#: templates/admin/guide.php:178
+#: templates/admin/guide.php:194
 msgid "Cazuri frecvente, fiecare cu pașii de urmat."
 msgstr "Частые случаи, у каждого — шаги, которые нужно выполнить."
 
-#: templates/admin/guide.php:180
+#: templates/admin/guide.php:196
 msgid "„Am Clarity (sau alt tracker) pus direct în temă”"
 msgstr "«Clarity (или другой трекер) добавлен прямо в тему»"
 
-#: templates/admin/guide.php:181
+#: templates/admin/guide.php:197
 msgid ""
 "Problema: codul de tracking e lipit în tema site-ului, de exemplu în "
 "header.php sau într-un câmp pentru cod din setările temei. Vrei să nu ruleze "
@@ -4014,7 +4144,7 @@ msgstr ""
 "согласия."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:183
+#: templates/admin/guide.php:199
 #, php-format
 msgid ""
 "În %1$sSetări%2$s, verifică că modul e Pro și că „Blochează scripturile de "
@@ -4024,7 +4154,7 @@ msgstr ""
 "скрипты отслеживания до согласия»."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:184
+#: templates/admin/guide.php:200
 #, php-format
 msgid ""
 "În %1$sServicii%2$s, apasă „Rescanează”. Clarity e în bibliotecă, deci "
@@ -4035,7 +4165,7 @@ msgstr ""
 "«заблокирован до согласия»."
 
 #. translators: %s: the attribute with a category
-#: templates/admin/guide.php:185
+#: templates/admin/guide.php:201
 #, php-format
 msgid ""
 "Dacă trackerul nu apare (nu e în bibliotecă sau codul lui arată altfel), "
@@ -4047,7 +4177,7 @@ msgstr ""
 "сервис с его доменом."
 
 #. translators: %s: the attribute with a category
-#: templates/admin/guide.php:186
+#: templates/admin/guide.php:202
 msgid ""
 "Dacă trackerul vine din Google Tag Manager, nu din temă, pluginul nu îl vede "
 "în pagină. Setează în Tag Manager eticheta să ceară consimțământ (Consent "
@@ -4058,7 +4188,7 @@ msgstr ""
 "(Consent Mode)."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:187
+#: templates/admin/guide.php:203
 #, php-format
 msgid ""
 "Rulează %1$sVerificare%2$s. Pagina trebuie să fie verde, iar Clarity să "
@@ -4067,11 +4197,11 @@ msgstr ""
 "Запустите %1$sПроверку%2$s. Страница должна быть зелёной, а Clarity должен "
 "появляться только в колонке «После «Разрешить все»»."
 
-#: templates/admin/guide.php:190
+#: templates/admin/guide.php:206
 msgid "„Am un chat (Tawk.to, Crisp)”"
 msgstr "«У меня есть чат (Tawk.to, Crisp)»"
 
-#: templates/admin/guide.php:191
+#: templates/admin/guide.php:207
 msgid ""
 "Problema: widgetul de chat pune cookie-uri și contactează serverele "
 "furnizorului imediat ce se încarcă. Tawk.to și Crisp sunt în bibliotecă, în "
@@ -4082,7 +4212,7 @@ msgstr ""
 "категории «Маркетинг»."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:193
+#: templates/admin/guide.php:209
 #, php-format
 msgid ""
 "În %1$sServicii%2$s, apasă „Rescanează” și verifică că chatul apare la "
@@ -4092,7 +4222,7 @@ msgstr ""
 "списке «Найдены на сайте» со статусом «заблокирован до согласия»."
 
 #. translators: %1$s, %2$s: link to the Categorii screen
-#: templates/admin/guide.php:194
+#: templates/admin/guide.php:210
 #, php-format
 msgid ""
 "Vrei ca chatul să depindă de o categorie separată? Creeaz-o în "
@@ -4104,7 +4234,7 @@ msgstr ""
 "Потом выберите её в списке рядом с сервисом и нажмите «Сохранить сервисы»."
 
 #. translators: %1$s, %2$s: link to the Categorii screen
-#: templates/admin/guide.php:195
+#: templates/admin/guide.php:211
 msgid ""
 "Fără acord, bula de chat nu apare. Spune-le vizitatorilor asta, de exemplu "
 "pe pagina de contact: pentru chat, trebuie acceptată categoria lui din "
@@ -4114,7 +4244,7 @@ msgstr ""
 "например на странице контактов: чтобы пользоваться чатом, нужно принять его "
 "категорию в «Настройках cookie»."
 
-#: templates/admin/guide.php:196
+#: templates/admin/guide.php:212
 msgid ""
 "Pentru un furnizor de chat care nu e în bibliotecă, adaugă un serviciu "
 "personalizat cu domeniile lui."
@@ -4123,7 +4253,7 @@ msgstr ""
 "сервис с его доменами."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:197
+#: templates/admin/guide.php:213
 #, php-format
 msgid ""
 "Rulează %1$sVerificare%2$s. Domeniile chatului nu trebuie să apară în "
@@ -4132,11 +4262,11 @@ msgstr ""
 "Запустите %1$sПроверку%2$s. Домены чата не должны появляться в колонке «До "
 "согласия»."
 
-#: templates/admin/guide.php:200
+#: templates/admin/guide.php:216
 msgid "„Am YouTube în articole”"
 msgstr "«У меня YouTube в статьях»"
 
-#: templates/admin/guide.php:201
+#: templates/admin/guide.php:217
 msgid ""
 "Problema: un video YouTube încorporat pune cookie-uri chiar dacă vizitatorul "
 "nu apasă play."
@@ -4144,7 +4274,7 @@ msgstr ""
 "Проблема: встроенное видео YouTube устанавливает cookie, даже если "
 "посетитель не нажимает «воспроизвести»."
 
-#: templates/admin/guide.php:203
+#: templates/admin/guide.php:219
 msgid ""
 "Nu schimbi nimic în articole. Cu blocarea pornită, pluginul înlocuiește "
 "singur fiecare video cu un bloc „Încarcă conținutul”. Imaginea video-ului, "
@@ -4156,7 +4286,7 @@ msgstr ""
 "есть, загружается с вашего сайта, поэтому к YouTube нет обращений до "
 "согласия."
 
-#: templates/admin/guide.php:204
+#: templates/admin/guide.php:220
 msgid ""
 "Vizitatorul poate încărca un singur video („Încarcă conținutul”) sau toate "
 "video-urile YouTube („Încarcă mereu”). Dacă acceptă în banner categoria lui "
@@ -4167,7 +4297,7 @@ msgstr ""
 "видео загружаются сразу."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:205
+#: templates/admin/guide.php:221
 #, php-format
 msgid ""
 "YouTube e în categoria Marketing. Dacă vrei altă categorie, schimb-o la "
@@ -4177,7 +4307,7 @@ msgstr ""
 "измените её у YouTube в %1$sСервисах%2$s."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:206
+#: templates/admin/guide.php:222
 #, php-format
 msgid ""
 "Deschide un articol cu video într-o fereastră privată și uită-te la bloc. "
@@ -4186,11 +4316,11 @@ msgstr ""
 "Откройте статью с видео в приватном окне и посмотрите на блок. Затем "
 "запустите %1$sПроверку%2$s."
 
-#: templates/admin/guide.php:209
+#: templates/admin/guide.php:225
 msgid "„Folosesc Google Fonts din temă”"
 msgstr "«Я использую Google Fonts из темы»"
 
-#: templates/admin/guide.php:210
+#: templates/admin/guide.php:226
 msgid ""
 "Problema: tema încarcă fonturile de la fonts.googleapis.com. La fiecare "
 "vizită, Google primește IP-ul vizitatorului. Soluția e să servești fonturile "
@@ -4200,7 +4330,7 @@ msgstr ""
 "Google получает IP посетителя. Решение — отдавать шрифты с вашего сайта."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:212
+#: templates/admin/guide.php:228
 #, php-format
 msgid ""
 "Funcția merge doar în modul Pro. În %1$sSetări%2$s, bifează „Localizare "
@@ -4210,7 +4340,7 @@ msgstr ""
 "«Локализация Google Fonts» и нажмите «Сохранить настройки»."
 
 #. translators: %1$s, %2$s: link to the Setări screen; %3$s, %4$s: link to the Verificare screen
-#: templates/admin/guide.php:213
+#: templates/admin/guide.php:229
 #, php-format
 msgid ""
 "Apasă „Localizează fonturile”, în secțiunea Google Fonts de jos din "
@@ -4224,7 +4354,7 @@ msgstr ""
 "опция «Локализация Google Fonts»."
 
 #. translators: %1$s, %2$s: link to the Setări screen; %3$s, %4$s: link to the Verificare screen
-#: templates/admin/guide.php:214
+#: templates/admin/guide.php:230
 msgid ""
 "Pluginul descarcă fonturile găsite pe paginile scanate și pe pagina "
 "principală. Apoi trimite vizitatorii la copia de pe site, nu la Google."
@@ -4234,7 +4364,7 @@ msgstr ""
 "Google."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:215
+#: templates/admin/guide.php:231
 #, php-format
 msgid ""
 "În %1$sVerificare%2$s, apasă „Rescanează”. Google Fonts nu mai trebuie să "
@@ -4244,7 +4374,7 @@ msgstr ""
 "появляться в колонке «Ресурсы, передающие IP»."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:216
+#: templates/admin/guide.php:232
 msgid ""
 "Pluginul înlocuiește doar fonturile încărcate cu un tag link în HTML. Dacă "
 "tema le încarcă din CSS (@import) sau din JavaScript, ele rămân la Google. "
@@ -4254,7 +4384,7 @@ msgstr ""
 "загружает их из CSS (@import) или из JavaScript, они продолжают загружаться "
 "с Google. В этом случае разместите шрифты в самой теме."
 
-#: templates/admin/guide.php:217
+#: templates/admin/guide.php:233
 msgid ""
 "Dacă schimbi fonturile temei, apasă din nou „Localizează fonturile”. „Șterge "
 "fonturile localizate” te întoarce la fonturile de la Google."
@@ -4262,17 +4392,17 @@ msgstr ""
 "Если вы меняете шрифты темы, снова нажмите «Локализовать шрифты». «Удалить "
 "локализованные шрифты» возвращает шрифты с Google."
 
-#: templates/admin/guide.php:225
+#: templates/admin/guide.php:241
 msgid "Ecranul Verificare"
 msgstr "Экран «Проверка»"
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:226
+#: templates/admin/guide.php:242
 #, php-format
 msgid "Ecranul %1$sVerificare%2$s face două lucruri:"
 msgstr "Экран %1$sПроверка%2$s делает две вещи:"
 
-#: templates/admin/guide.php:228
+#: templates/admin/guide.php:244
 msgid ""
 "„Scanarea pe server” citește HTML-ul paginilor ca un vizitator fără cookie-"
 "uri. Arată, pe fiecare pagină, serviciile găsite, starea lor și de unde vin "
@@ -4286,7 +4416,7 @@ msgstr ""
 "посетителя: Google Fonts, Adobe Fonts, Font Awesome, CDN, Gravatar, эмодзи "
 "WordPress."
 
-#: templates/admin/guide.php:229
+#: templates/admin/guide.php:245
 msgid ""
 "„Verifică în browser” încarcă pe rând, invizibil, paginile în browserul tău. "
 "Notează ce se încarcă înainte de acord și ce apare în plus după un „Acceptă "
@@ -4297,7 +4427,7 @@ msgstr ""
 "после имитации «Разрешить все»."
 
 #. translators: %d: max pages
-#: templates/admin/guide.php:231
+#: templates/admin/guide.php:247
 #, php-format
 msgid ""
 "Se verifică cel mult %d de pagini: pagina principală, paginile legale, "
@@ -4311,11 +4441,11 @@ msgstr ""
 "«Исключить страницы (по одной в строке)», затем нажмите «Сохранить список»."
 
 #. translators: %d: max pages
-#: templates/admin/guide.php:232
+#: templates/admin/guide.php:248
 msgid "Ce înseamnă culorile din raport:"
 msgstr "Что означают цвета в отчёте:"
 
-#: templates/admin/guide.php:234
+#: templates/admin/guide.php:250
 msgid ""
 "Roșu: un serviciu care cere acord sau un domeniu terț necunoscut s-a "
 "încărcat înainte de acord. Asta trebuie reparat."
@@ -4323,7 +4453,7 @@ msgstr ""
 "Красный: сервис, которому нужно согласие, или неизвестный сторонний домен "
 "загрузился до согласия. Это нужно исправить."
 
-#: templates/admin/guide.php:235
+#: templates/admin/guide.php:251
 msgid ""
 "Galben: pagina folosește resurse care trimit IP-ul vizitatorului la terți, "
 "sau cookie-uri pe care pluginul nu le cunoaște. Nu e o blocare ratată, dar "
@@ -4333,12 +4463,12 @@ msgstr ""
 "или cookie, которые плагин не знает. Это не пропущенная блокировка, но это "
 "стоит проверить."
 
-#: templates/admin/guide.php:236
+#: templates/admin/guide.php:252
 msgid "Verde: nimic din ce cere acord nu s-a încărcat înainte de acord."
 msgstr ""
 "Зелёный: ничто из того, что требует согласия, не загрузилось до согласия."
 
-#: templates/admin/guide.php:237
+#: templates/admin/guide.php:253
 msgid ""
 "„nu s-a putut verifica”: pagina nu a răspuns, nu permite încărcarea într-un "
 "cadru, e pe altă origine decât adminul sau nu are bannerul. Nu înseamnă "
@@ -4348,7 +4478,7 @@ msgstr ""
 "фрейме, находится на другом источнике (origin), чем админка, или на ней нет "
 "баннера. Это не значит «зелёный»: проверьте её вручную."
 
-#: templates/admin/guide.php:239
+#: templates/admin/guide.php:255
 msgid ""
 "Excepțiile, serviciile necesare și, în Advanced, Google Analytics și Tag "
 "Manager apar separat și nu schimbă culoarea."
@@ -4357,7 +4487,7 @@ msgstr ""
 "Manager показываются отдельно и не влияют на цвет."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:240
+#: templates/admin/guide.php:256
 #, php-format
 msgid ""
 "Pentru emoji și Gravatar, bifează opțiunile din „Resurse terțe WordPress”, "
@@ -4367,11 +4497,11 @@ msgstr ""
 "экране %1$sНастройки%2$s."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:241
+#: templates/admin/guide.php:257
 msgid "Limitele verificării, pe scurt:"
 msgstr "Ограничения проверки вкратце:"
 
-#: templates/admin/guide.php:243
+#: templates/admin/guide.php:259
 msgid ""
 "Rulează ca administrator logat. Pluginurile care schimbă pagina pentru "
 "utilizatorii logați pot da alt rezultat decât pentru vizitatori."
@@ -4380,11 +4510,11 @@ msgstr ""
 "меняют страницу для вошедших пользователей, могут дать другой результат, чем "
 "для посетителей."
 
-#: templates/admin/guide.php:244
+#: templates/admin/guide.php:260
 msgid "Ce apare doar după un clic sau după scroll nu e prins."
 msgstr "То, что появляется только после клика или прокрутки, не учитывается."
 
-#: templates/admin/guide.php:245
+#: templates/admin/guide.php:261
 msgid ""
 "Cookie-urile puse de terți pe domeniile lor nu se pot citi. Se văd doar "
 "domeniile contactate."
@@ -4392,7 +4522,7 @@ msgstr ""
 "Cookie, которые третьи лица устанавливают на своих доменах, прочитать "
 "нельзя. Видны только домены, к которым были обращения."
 
-#: templates/admin/guide.php:246
+#: templates/admin/guide.php:262
 msgid ""
 "După „Acceptă tot”, cookie-urile serviciilor rămân în browserul tău, iar "
 "paginile verificate pot apărea ca vizite în statistici."
@@ -4400,15 +4530,15 @@ msgstr ""
 "После «Разрешить все» cookie сервисов остаются в вашем браузере, а "
 "проверенные страницы могут появиться в статистике как посещения."
 
-#: templates/admin/guide.php:248
+#: templates/admin/guide.php:264
 msgid "Lista completă e pe ecran, la „Limitele verificării”."
 msgstr "Полный список — на экране, в блоке «Ограничения проверки»."
 
-#: templates/admin/guide.php:250
+#: templates/admin/guide.php:266
 msgid "Verificarea manuală cu DevTools"
 msgstr "Ручная проверка через DevTools"
 
-#: templates/admin/guide.php:251
+#: templates/admin/guide.php:267
 msgid ""
 "DevTools sunt uneltele pentru dezvoltatori din browser. Le deschizi cu tasta "
 "F12 sau cu clic dreapta pe pagină, apoi „Inspect” („Inspectează”)."
@@ -4417,7 +4547,7 @@ msgstr ""
 "открываются клавишей F12 или правым кликом по странице и пунктом «Inspect» "
 "(«Просмотреть код»)."
 
-#: templates/admin/guide.php:252
+#: templates/admin/guide.php:268
 msgid ""
 "Tab-ul Network („Rețea”) din DevTools arată fiecare cerere a paginii: "
 "fiecare fișier, script sau imagine, cu domeniul de la care vine."
@@ -4425,7 +4555,7 @@ msgstr ""
 "Вкладка Network («Сеть») в DevTools показывает каждый запрос страницы: "
 "каждый файл, скрипт или изображение и домен, с которого он загружается."
 
-#: templates/admin/guide.php:254
+#: templates/admin/guide.php:270
 msgid ""
 "Deschide o fereastră privată (incognito) în Chrome sau Firefox. Așa pornești "
 "fără cookie-uri și fără un acord salvat. Folosește un browser fără GPC (sau "
@@ -4437,16 +4567,16 @@ msgstr ""
 "отключите его): Brave и DuckDuckGo его отправляют, и тогда плагин "
 "автоматически записывает отказ, а баннер не появляется."
 
-#: templates/admin/guide.php:255
+#: templates/admin/guide.php:271
 msgid "Deschide DevTools, mergi la tab-ul Network și bifează „Disable cache”."
 msgstr ""
 "Откройте DevTools, перейдите на вкладку Network и отметьте «Disable cache»."
 
-#: templates/admin/guide.php:256
+#: templates/admin/guide.php:272
 msgid "Intră pe site. Nu apăsa nimic în banner."
 msgstr "Зайдите на сайт. Ничего не нажимайте в баннере."
 
-#: templates/admin/guide.php:257
+#: templates/admin/guide.php:273
 msgid ""
 "În câmpul de filtrare din Network, scrie pe rând domeniile serviciilor tale, "
 "de exemplu google-analytics.com, googletagmanager.com, facebook.net, "
@@ -4456,7 +4586,7 @@ msgstr ""
 "например google-analytics.com, googletagmanager.com, facebook.net, "
 "clarity.ms, youtube.com. Запросов к ним быть не должно."
 
-#: templates/admin/guide.php:258
+#: templates/admin/guide.php:274
 msgid ""
 "În tab-ul Application (în Firefox, Storage), la Cookies, uită-te la cookie-"
 "urile site-ului. Înainte de acord nu trebuie să fie _ga, _fbp, _clck sau "
@@ -4466,7 +4596,7 @@ msgstr ""
 "cookie сайта. До согласия не должно быть _ga, _fbp, _clck или других cookie "
 "отслеживания."
 
-#: templates/admin/guide.php:259
+#: templates/admin/guide.php:275
 msgid ""
 "Apasă „Permite tot” în banner (sau textul pe care l-ai pus tu în Setări). "
 "Acum cererile și cookie-urile serviciilor trebuie să apară. Asta arată că "
@@ -4476,7 +4606,7 @@ msgstr ""
 "Настройках). Теперь запросы и cookie сервисов должны появиться. Это "
 "показывает, что блокировка действует ровно до согласия."
 
-#: templates/admin/guide.php:261
+#: templates/admin/guide.php:277
 msgid ""
 "În modul Advanced e normal să vezi cereri spre Google Analytics și Tag "
 "Manager înainte de acord, dar fără cookie-ul _ga."
@@ -4485,7 +4615,7 @@ msgstr ""
 "до согласия, но без cookie _ga."
 
 #. translators: %1$s, %2$s: link to the Pagini legale screen
-#: templates/admin/guide.php:267
+#: templates/admin/guide.php:283
 #, php-format
 msgid ""
 "Pe ecranul %1$sPagini legale%2$s, pluginul generează trei documente din "
@@ -4499,7 +4629,7 @@ msgstr ""
 "румынском, русском и английском."
 
 #. translators: %1$s, %2$s: link to the Pagini legale screen
-#: templates/admin/guide.php:268
+#: templates/admin/guide.php:284
 msgid ""
 "Textele se adaptează la setările tale: modul Pro sau Light, blocarea "
 "scripturilor, modul de măsurare, durata acordului și retenția registrului."
@@ -4508,7 +4638,7 @@ msgstr ""
 "скриптов, режим измерения, срок хранения согласия и срок хранения реестра."
 
 #. translators: %s: the cookie table shortcode
-#: templates/admin/guide.php:269
+#: templates/admin/guide.php:285
 #, php-format
 msgid ""
 "Politica de cookie-uri conține tabelul de cookie-uri (shortcode-ul %s). "
@@ -4520,7 +4650,7 @@ msgstr ""
 "ради неё не нужно."
 
 #. translators: %s: the cookie table shortcode
-#: templates/admin/guide.php:270
+#: templates/admin/guide.php:286
 msgid ""
 "O pagină nouă se salvează ca ciornă. Citește-o, completeaz-o și publică-o "
 "din editor. Linkul „Politica de confidențialitate” din banner apare doar "
@@ -4531,7 +4661,7 @@ msgstr ""
 "появляется только после публикации страницы."
 
 #. translators: 1, 2: shortcodes
-#: templates/admin/guide.php:271
+#: templates/admin/guide.php:287
 #, php-format
 msgid ""
 "Pentru linkuri spre Politica de confidențialitate și spre Termeni și "
@@ -4545,7 +4675,7 @@ msgstr ""
 "без ссылки."
 
 #. translators: 1, 2: shortcodes
-#: templates/admin/guide.php:272
+#: templates/admin/guide.php:288
 msgid ""
 "Pe paginile legale legate în plugin, bannerul apare fără fundalul întunecat, "
 "ca vizitatorul să le poată citi înainte să decidă."
@@ -4553,11 +4683,11 @@ msgstr ""
 "На юридических страницах, привязанных в плагине, баннер показывается без "
 "тёмного фона, чтобы посетитель мог прочитать их до того, как решит."
 
-#: templates/admin/guide.php:274
+#: templates/admin/guide.php:290
 msgid "Ce completezi tu"
 msgstr "Что заполняете вы"
 
-#: templates/admin/guide.php:275
+#: templates/admin/guide.php:291
 msgid ""
 "La „Datele operatorului”: Denumire operator, Email contact, Responsabil date "
 "(DPO), Jurisdicție și Adresa. Ele apar în paginile generate."
@@ -4566,7 +4696,7 @@ msgstr ""
 "Ответственный за защиту данных (DPO), Юрисдикция и Адрес. Эти данные "
 "появляются в созданных страницах."
 
-#: templates/admin/guide.php:276
+#: templates/admin/guide.php:292
 msgid ""
 "Caseta „Ce face pluginul și ce rămâne la tine” de pe ecran arată ce nu "
 "acoperă pluginul. De exemplu: registrul activităților de prelucrare, "
@@ -4576,11 +4706,11 @@ msgstr ""
 "плагин не охватывает. Например: реестр операций по обработке данных, "
 "уведомление для форм, рассылки или магазина, уведомление НЦЗПД."
 
-#: templates/admin/guide.php:278
+#: templates/admin/guide.php:294
 msgid "De ce e nevoie de o revizie juridică"
 msgstr "Зачем нужна юридическая проверка"
 
-#: templates/admin/guide.php:279
+#: templates/admin/guide.php:295
 msgid ""
 "Șabloanele sunt un punct de plecare, nu consultanță juridică. Pluginul nu "
 "știe ce alte date prelucrezi: formulare, comenzi, newsletter, conturi. Dă "
@@ -4590,11 +4720,11 @@ msgstr ""
 "знает, какие ещё данные вы обрабатываете: формы, заказы, рассылки, учётные "
 "записи. Перед публикацией дайте текст на проверку юристу."
 
-#: templates/admin/guide.php:281
+#: templates/admin/guide.php:297
 msgid "Când regenerezi"
 msgstr "Когда создавать заново"
 
-#: templates/admin/guide.php:282
+#: templates/admin/guide.php:298
 msgid ""
 "„Regenerează” înlocuiește textul paginii cu șablonul. Ce ai schimbat de mână "
 "în pagină se pierde, deci notează-ți modificările înainte."
@@ -4602,24 +4732,24 @@ msgstr ""
 "«Создать заново» заменяет текст страницы шаблоном. Всё, что вы изменили на "
 "странице вручную, теряется, поэтому заранее запишите свои изменения."
 
-#: templates/admin/guide.php:284
+#: templates/admin/guide.php:300
 msgid ""
 "după ce schimbi „Mod afișare” (Pro sau Light) sau blocarea scripturilor;"
 msgstr ""
 "после изменения «Режима отображения» (Pro или Light) или блокировки скриптов;"
 
-#: templates/admin/guide.php:285
+#: templates/admin/guide.php:301
 msgid "după ce schimbi „Mod de măsurare” (Strict sau Advanced);"
 msgstr "после изменения «Режима измерения» (Strict или Advanced);"
 
-#: templates/admin/guide.php:286
+#: templates/admin/guide.php:302
 msgid ""
 "după ce schimbi „Memorarea consimțământului (zile)” sau „Retenție log "
 "(luni)”;"
 msgstr ""
 "после изменения «Хранение согласия (дни)» или «Срок хранения реестра (мес.)»;"
 
-#: templates/admin/guide.php:287
+#: templates/admin/guide.php:303
 msgid ""
 "când ecranul Pagini legale spune că șabloanele au fost actualizate sau că o "
 "pagină a fost generată pentru alt mod de măsurare."
@@ -4627,7 +4757,7 @@ msgstr ""
 "когда экран «Юридические страницы» сообщает, что шаблоны обновлены или что "
 "страница создана для другого режима измерения."
 
-#: templates/admin/guide.php:289
+#: templates/admin/guide.php:305
 msgid ""
 "Regenerarea actualizează și traducerile paginii create de plugin (WPML sau "
 "Polylang). Traducerile făcute de tine nu sunt atinse."
@@ -4635,7 +4765,7 @@ msgstr ""
 "При повторном создании обновляются и переводы страницы, созданные плагином "
 "(WPML или Polylang). Переводы, сделанные вами, не затрагиваются."
 
-#: templates/admin/guide.php:295
+#: templates/admin/guide.php:311
 msgid ""
 "Pluginul se actualizează din ecranul Plugins, ca orice plugin. După un "
 "update, fă trei verificări:"
@@ -4644,7 +4774,7 @@ msgstr ""
 "обновления сделайте три проверки:"
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:297
+#: templates/admin/guide.php:313
 #, php-format
 msgid ""
 "Citește notificările BiscuitWP din admin. De exemplu, „Am început să blocăm "
@@ -4660,7 +4790,7 @@ msgstr ""
 "библиотека может распознавать новые сервисы, не сообщая об этом."
 
 #. translators: %1$s, %2$s: link to the Verificare screen
-#: templates/admin/guide.php:298
+#: templates/admin/guide.php:314
 #, php-format
 msgid "Rulează %1$sVerificare%2$s, ca să vezi că paginile sunt încă verzi."
 msgstr ""
@@ -4668,7 +4798,7 @@ msgstr ""
 "зелёные."
 
 #. translators: %1$s, %2$s: link to the Pagini legale screen
-#: templates/admin/guide.php:299
+#: templates/admin/guide.php:315
 #, php-format
 msgid ""
 "Dacă %1$sPagini legale%2$s spune că șabloanele au fost actualizate, "
@@ -4679,7 +4809,7 @@ msgstr ""
 "создайте каждый документ заново. Сообщение исчезнет, когда вы заново "
 "создадите все три."
 
-#: templates/admin/guide.php:301
+#: templates/admin/guide.php:317
 msgid ""
 "Din versiunea 1.1.0, pluginul se poate muta din folderul plugins/consent-"
 "manager-pro în plugins/biscuitwp. Pe site-urile instalate înainte nu se mută "
@@ -4706,11 +4836,11 @@ msgstr ""
 "plugins/biscuitwp уже существует, экран покажет причину, а плагин останется "
 "в старой папке."
 
-#: templates/admin/guide.php:303
+#: templates/admin/guide.php:319
 msgid "Re-consimțământul"
 msgstr "Повторное согласие"
 
-#: templates/admin/guide.php:304
+#: templates/admin/guide.php:320
 msgid ""
 "Când pe site apare un serviciu nou, într-o categorie pe care vizitatorul a "
 "acceptat-o deja, pluginul nu îl încarcă pe baza acordului vechi. La "
@@ -4725,7 +4855,7 @@ msgstr ""
 "считается отклонённой."
 
 #. translators: %1$s, %2$s: link to the Servicii screen
-#: templates/admin/guide.php:305
+#: templates/admin/guide.php:321
 #, php-format
 msgid ""
 "Pluginul ține minte toate serviciile găsite vreodată pe site. Dacă ai scos "
@@ -4737,7 +4867,7 @@ msgstr ""
 "нажмите «Сбросить список обнаруженных сервисов» в %1$sСервисах%2$s."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:306
+#: templates/admin/guide.php:322
 #, php-format
 msgid ""
 "Vrei să întrebi din nou toți vizitatorii, de exemplu după o schimbare mare "
@@ -4747,7 +4877,7 @@ msgstr ""
 "политики? Увеличьте «Версию политики» в %1$sНастройках%2$s."
 
 #. translators: %1$s, %2$s: link to the Registru consimțăminte screen
-#: templates/admin/guide.php:312
+#: templates/admin/guide.php:328
 #, php-format
 msgid ""
 "%1$sRegistru consimțăminte%2$s păstrează dovada alegerilor făcute de "
@@ -4759,7 +4889,7 @@ msgstr ""
 "запрашивается."
 
 #. translators: %1$s, %2$s: link to the Registru consimțăminte screen
-#: templates/admin/guide.php:313
+#: templates/admin/guide.php:329
 msgid ""
 "La fiecare alegere se păstrează: data, ID-ul consimțământului, decizia, "
 "categoriile și serviciile, limba, versiunea politicii și adresa paginii. IP-"
@@ -4770,7 +4900,7 @@ msgstr ""
 "только в виде хеша, а не в открытом виде."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:314
+#: templates/admin/guide.php:330
 #, php-format
 msgid ""
 "Înregistrările se șterg automat după numărul de luni din „Retenție log "
@@ -4779,11 +4909,11 @@ msgstr ""
 "Записи удаляются автоматически по истечении числа месяцев из «Срок хранения "
 "реестра (мес.)» в %1$sНастройках%2$s. По умолчанию — 13 месяцев."
 
-#: templates/admin/guide.php:316
+#: templates/admin/guide.php:332
 msgid "Căutarea după ID"
 msgstr "Поиск по ID"
 
-#: templates/admin/guide.php:317
+#: templates/admin/guide.php:333
 msgid ""
 "Vizitatorul își vede ID-ul în fereastra „Setări cookie”, sub preferințe. "
 "Dacă îți scrie cu o cerere, pune ID-ul în câmpul „ID consimțământ” și apasă "
@@ -4793,11 +4923,11 @@ msgstr ""
 "он пишет вам с запросом, введите ID в поле «ID согласия» и нажмите "
 "«Фильтровать». Вы увидите всю историю его выборов."
 
-#: templates/admin/guide.php:319
+#: templates/admin/guide.php:335
 msgid "Exportul"
 msgstr "Экспорт"
 
-#: templates/admin/guide.php:320
+#: templates/admin/guide.php:336
 msgid ""
 "„Export CSV” și „Export JSON” descarcă tot registrul. Păstrează fișierul în "
 "siguranță: e o dovadă legală."
@@ -4805,7 +4935,7 @@ msgstr ""
 "«Экспорт CSV» и «Экспорт JSON» скачивают весь реестр. Храните файл в "
 "надёжном месте: это юридическое доказательство."
 
-#: templates/admin/guide.php:321
+#: templates/admin/guide.php:337
 msgid ""
 "„Golește registrul” șterge definitiv toate înregistrările. Folosește-l doar "
 "dacă știi sigur că nu mai ai nevoie de ele."
@@ -4813,11 +4943,11 @@ msgstr ""
 "«Очистить реестр» безвозвратно удаляет все записи. Используйте эту кнопку, "
 "только если точно уверены, что записи больше не нужны."
 
-#: templates/admin/guide.php:323
+#: templates/admin/guide.php:339
 msgid "Dezinstalarea"
 msgstr "Удаление плагина"
 
-#: templates/admin/guide.php:324
+#: templates/admin/guide.php:340
 msgid ""
 "La dezinstalare, pluginul șterge mereu datele lui de lucru: rezultatele "
 "scanărilor, raportul verificării, imaginile video și fonturile localizate."
@@ -4826,7 +4956,7 @@ msgstr ""
 "сканирования, отчёт проверки, картинки видео и локализованные шрифты."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:325
+#: templates/admin/guide.php:341
 #, php-format
 msgid ""
 "Setările, categoriile, serviciile configurate și registrul se șterg doar "
@@ -4840,7 +4970,7 @@ msgstr ""
 "храните его (или его экспорт) столько, сколько требует закон."
 
 #. translators: %1$s, %2$s: link to the Setări screen
-#: templates/admin/guide.php:326
+#: templates/admin/guide.php:342
 msgid ""
 "Paginile legale generate rămân pe site. Le ștergi tu, din Pagini, dacă nu "
 "mai ai nevoie de ele."
@@ -4848,7 +4978,7 @@ msgstr ""
 "Созданные юридические страницы остаются на сайте. Если они больше не нужны, "
 "удалите их сами в разделе «Страницы»."
 
-#: templates/admin/guide.php:332
+#: templates/admin/guide.php:348
 msgid ""
 "Pluginul are un API JavaScript și o funcție PHP, ca să legi codul tău de "
 "acordul vizitatorului."
@@ -4857,7 +4987,7 @@ msgstr ""
 "с согласием посетителя."
 
 #. translators: 1: window.CMP, 2: the script handle, 3: DOMContentLoaded
-#: templates/admin/guide.php:333
+#: templates/admin/guide.php:349
 #, php-format
 msgid ""
 "În JavaScript, %1$s există după ce se încarcă scriptul bannerului (handle-ul "
@@ -4868,25 +4998,25 @@ msgstr ""
 "%3$s."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:335
+#: templates/admin/guide.php:351
 #, php-format
 msgid "%s: dacă o categorie e permisă acum."
 msgstr "%s: разрешена ли категория сейчас."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:336
+#: templates/admin/guide.php:352
 #, php-format
 msgid "%s: decizia salvată, sau null dacă vizitatorul nu a decis."
 msgstr "%s: сохранённое решение или null, если посетитель ещё не решил."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:337
+#: templates/admin/guide.php:353
 #, php-format
 msgid "%s: deschide preferințele."
 msgstr "%s: открывает настройки."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:338
+#: templates/admin/guide.php:354
 #, php-format
 msgid ""
 "%s: apelează funcția la fiecare decizie, și imediat dacă vizitatorul a decis "
@@ -4895,13 +5025,13 @@ msgstr ""
 "%s: вызывает функцию при каждом решении и сразу, если посетитель уже решил."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:339
+#: templates/admin/guide.php:355
 #, php-format
 msgid "%s: apelează funcția o singură dată, când categoria e permisă."
 msgstr "%s: вызывает функцию один раз, когда категория разрешена."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:340
+#: templates/admin/guide.php:356
 #, php-format
 msgid ""
 "%s: adaugă o categorie la acord. Merge doar dintr-un clic real al "
@@ -4911,19 +5041,19 @@ msgstr ""
 "посетителя, например по вашей кнопке «Загрузить карту»."
 
 #. translators: %s: method name
-#: templates/admin/guide.php:341
+#: templates/admin/guide.php:357
 #, php-format
 msgid "%s: scoate o categorie din acord."
 msgstr "%s: убирает категорию из согласия."
 
 #. translators: %s: event name
-#: templates/admin/guide.php:342
+#: templates/admin/guide.php:358
 #, php-format
 msgid "%s: eveniment pe document, după fiecare decizie pe categorii."
 msgstr "%s: событие на document после каждого решения по категориям."
 
 #. translators: %s: the PHP function
-#: templates/admin/guide.php:345
+#: templates/admin/guide.php:361
 #, php-format
 msgid ""
 "În PHP, %s spune dacă vizitatorul a permis o categorie. Nu o folosi pe "
@@ -4933,7 +5063,7 @@ msgstr ""
 "страницах с полным кешированием: cookie у каждого посетителя свой."
 
 #. translators: 1-3: category slugs
-#: templates/admin/guide.php:347
+#: templates/admin/guide.php:363
 #, php-format
 msgid ""
 "Categoriile se identifică prin slug: %1$s (mereu permisă), %2$s, %3$s și "
@@ -4943,7 +5073,7 @@ msgstr ""
 "что вы создали в «Категориях»."
 
 #. translators: 1-3: category slugs
-#: templates/admin/guide.php:348
+#: templates/admin/guide.php:364
 msgid ""
 "În modul Light nu există decizie: allowCategory și denyCategory nu fac "
 "nimic, iar onConsent și whenAllowed nu apelează funcția pentru categoriile "

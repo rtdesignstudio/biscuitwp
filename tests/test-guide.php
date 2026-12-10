@@ -147,7 +147,7 @@ foreach ( $guide_toks as $guide_i => $guide_t ) {
 		$guide_j++;
 	}
 	$guide_next = isset( $guide_toks[ $guide_j ] ) && is_array( $guide_toks[ $guide_j ] ) ? $guide_toks[ $guide_j ][1] : '';
-	if ( ! in_array( $guide_next, array( 'wp_kses_post', 'esc_html', 'esc_html__', 'esc_url', 'esc_attr' ), true ) ) {
+	if ( ! in_array( $guide_next, array( 'wp_kses_post', 'esc_html', 'esc_html__', 'esc_url', 'esc_attr', 'esc_textarea' ), true ) ) {
 		$guide_raw[] = 'line ' . $guide_t[2] . ': ' . $guide_next;
 	}
 }
@@ -193,3 +193,31 @@ cmp_assert_eq( CMP_Guide::with_links( 'Bad %1$sx%2$s %3$s <b>', 'cmp-check' ), '
 cmp_assert( false !== strpos( $guide_html, 'Global Privacy Control' ), 'guide: GPC explained' );
 cmp_assert( false !== strpos( $guide_html, 'Permite tot' ) && false === strpos( $guide_html, 'Acceptă tot în banner' ), 'guide: banner accept button named by its default label' );
 cmp_assert( false !== strpos( $guide_html, '[cmp_privacy_link]' ) && false !== strpos( $guide_html, '[cmp_terms_link]' ), 'guide: privacy/terms shortcodes mentioned' );
+
+// "Informații pentru suport": a read-only box with the text, a copy button, before the table of contents.
+if ( ! function_exists( 'esc_textarea' ) ) {
+	function esc_textarea( $t ) {
+		return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' );
+	}
+}
+foreach ( array( 'home_url', 'site_url' ) as $guide_fn ) {
+	if ( ! function_exists( $guide_fn ) ) {
+		eval( "function $guide_fn( \$p = '' ) { return 'https://site-client.test' . \$p; }" );
+	}
+}
+ob_start();
+CMP_Guide::render( "BiscuitWP 1.2.1 (stable)\nTema: <b>&\"x\"" );
+$guide_sup  = (string) ob_get_clean();
+$guide_spos = strpos( $guide_sup, 'id="support"' );
+cmp_assert( false !== $guide_spos && $guide_spos < strpos( $guide_sup, 'cmp-guide-toc' ), 'guide: support section comes before the table of contents' );
+cmp_assert( false !== strpos( $guide_sup, 'Informații pentru suport' ), 'guide: support section title' );
+cmp_assert( false !== strpos( $guide_sup, 'href="https://biscuitwp.rt.md/ajutor/"' ), 'guide: support section links to the help page' );
+cmp_assert( 1 === preg_match( '/<textarea[^>]*\bid="cmp-support-text"[^>]*\breadonly\b/', $guide_sup ), 'guide: read-only textarea with the support text' );
+cmp_assert( false !== strpos( $guide_sup, 'data-cmp-copy="cmp-support-text"' ), 'guide: copy button points at the textarea' );
+cmp_assert( 1 === preg_match( '/aria-live="polite"/', $guide_sup ), 'guide: copy status is announced (aria-live)' );
+cmp_assert( false !== strpos( $guide_sup, 'Tema: &lt;b&gt;&amp;&quot;x&quot;' ) && false === strpos( $guide_sup, 'Tema: <b>' ), 'guide: support text is escaped in the textarea' );
+cmp_assert( false === strpos( $guide_sup, 'site-client.test' ), 'guide: support section has no site address' );
+cmp_assert( false === strpos( $guide_sup, '<script' ), 'guide: support section adds no script to the page' );
+$guide_js = (string) file_get_contents( __DIR__ . '/../assets/js/admin.js' );
+cmp_assert( false !== strpos( $guide_js, 'data-cmp-copy' ) && false !== strpos( $guide_js, 'navigator.clipboard' ), 'admin.js: copies [data-cmp-copy] with navigator.clipboard' );
+cmp_assert( false !== strpos( $guide_js, '.select()' ), 'admin.js: falls back to selecting the text' );

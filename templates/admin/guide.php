@@ -33,6 +33,22 @@ CMPCODE;
 	<p><?php esc_html_e( 'Ghidul te duce de la instalare la un site care cere acord corect. Citește-l o dată de la cap la coadă, apoi revino la secțiunea de care ai nevoie.', 'biscuitwp' ); ?></p>
 	<p><?php esc_html_e( 'Fiecare ecran al pluginului are sus un link „Ghid”. El te aduce direct la secțiunea despre acel ecran.', 'biscuitwp' ); ?></p>
 
+	<?php if ( isset( $support ) && is_string( $support ) && '' !== $support ) : ?>
+		<section id="support" class="cmp-support" aria-labelledby="cmp-support-title">
+			<h2 id="cmp-support-title"><?php esc_html_e( 'Informații pentru suport', 'biscuitwp' ); ?></h2>
+			<p>
+				<?php esc_html_e( 'Lipește-le în raportul de pe GitHub sau în mailul către suport. Nu conțin adresa site-ului.', 'biscuitwp' ); ?>
+				<?php esc_html_e( 'Ce verifici înainte să ne scrii:', 'biscuitwp' ); ?>
+				<a href="<?php echo esc_url( 'https://biscuitwp.rt.md/ajutor/' ); ?>"><?php esc_html_e( 'Ajutor', 'biscuitwp' ); ?></a>.
+			</p>
+			<textarea id="cmp-support-text" class="large-text code" rows="6" readonly aria-labelledby="cmp-support-title"><?php echo esc_textarea( $support ); ?></textarea>
+			<p>
+				<button type="button" class="button" data-cmp-copy="cmp-support-text" data-cmp-copied-msg="<?php esc_attr_e( 'Copiat.', 'biscuitwp' ); ?>" data-cmp-select-msg="<?php esc_attr_e( 'Textul e selectat: apasă Ctrl+C (pe Mac, Cmd+C).', 'biscuitwp' ); ?>"><?php esc_html_e( 'Copiază', 'biscuitwp' ); ?></button>
+				<span class="cmp-copy-status" aria-live="polite"></span>
+			</p>
+		</section>
+	<?php endif; ?>
+
 	<nav class="cmp-guide-toc" aria-labelledby="cmp-guide-toc-title">
 		<h2 id="cmp-guide-toc-title"><?php esc_html_e( 'Cuprins', 'biscuitwp' ); ?></h2>
 		<ol>

@@ -95,7 +95,36 @@
 		return false;
 	}
 
+	// Ghid screen: copy the support text; without the clipboard API (http, old browser) select it for Ctrl+C.
+	function onCopyClick(e) {
+		var btn = e.target.closest('[data-cmp-copy]');
+		if (!btn) { return false; }
+		var box = document.getElementById(btn.getAttribute('data-cmp-copy'));
+		var status = btn.parentNode.querySelector('.cmp-copy-status');
+		if (!box) { return true; }
+		function say(text) {
+			if (!status) { return; }
+			status.textContent = text;
+			clearTimeout(status.cmpTimer);
+			status.cmpTimer = setTimeout(function () { status.textContent = ''; }, 4000);
+		}
+		function selectIt() {
+			box.focus();
+			box.select();
+			say(btn.getAttribute('data-cmp-select-msg') || '');
+		}
+		if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(box.value).then(function () {
+				say(btn.getAttribute('data-cmp-copied-msg') || '');
+			}, selectIt);
+		} else {
+			selectIt();
+		}
+		return true;
+	}
+
 	function onClick(e) {
+		if (onCopyClick(e)) { return; }
 		if (onServicesClick(e)) { return; }
 		var addCat = e.target.closest('[data-cmp-add-cat]');
 		if (addCat) {

@@ -44,6 +44,10 @@
 .cmp-guide .cmp-guide-toc { margin: 12px 0 20px; padding: 10px 16px; background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #2271b1; border-radius: 4px; }
 .cmp-guide .cmp-guide-toc h2 { margin: 4px 0 6px; font-size: 14px; }
 .cmp-guide .cmp-guide-toc ol { margin: 0 0 4px 22px; }
+.cmp-guide .cmp-support { margin: 12px 0 20px; padding: 10px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
+.cmp-guide .cmp-support h2 { margin: 4px 0 6px; font-size: 14px; }
+.cmp-guide .cmp-support textarea { font-size: 12px; }
+.cmp-guide .cmp-copy-status { margin-left: 8px; }
 .cmp-guide .cmp-guide-section { margin: 0 0 28px; }
 .cmp-guide .cmp-guide-section h2 { padding-top: 12px; border-top: 1px solid #dcdcde; scroll-margin-top: 40px; }
 .cmp-guide .cmp-guide-section ul { margin-left: 18px; list-style: disc; }
