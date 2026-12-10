@@ -1,0 +1,81 @@
+name: "Bug / Eroare"
+description: "Something does not work as the guide says. / Ceva nu merge cum scrie în ghid."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. This issue is **public**: do not post passwords, keys, visitors' personal data or anything from the consent log. For a security problem use [a private report](https://github.com/rtdesignstudio/biscuitwp/security/advisories/new) instead.
+
+        Mulțumim. Issue-ul e **public**: nu scrie parole, chei, date personale ale vizitatorilor sau ceva din registrul de consimțăminte. O problemă de securitate se raportează [privat](https://github.com/rtdesignstudio/biscuitwp/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: "BiscuitWP version / Versiunea BiscuitWP"
+      description: "WP Admin → Plugins. Please update to the newest version first. / Actualizează întâi la ultima versiune."
+      placeholder: "1.2.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "WordPress and PHP versions / Versiunile WordPress și PHP"
+      description: "WP Admin → Tools → Site Health → Info. / Unelte → Sănătatea site-ului → Informații."
+      placeholder: "WordPress 6.8, PHP 8.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Banner mode / Modul bannerului"
+      options:
+        - "Pro, Strict"
+        - "Pro, Advanced"
+        - "Light"
+        - "Standalone (no WordPress / fără WordPress)"
+        - "I don't know / Nu știu"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened / Ce s-a întâmplat"
+      description: "What you expected, and what happened instead. / Ce așteptai și ce s-a întâmplat de fapt."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to see it / Pașii ca să se vadă"
+      description: "In a private window, if the banner is involved. / Într-o fereastră privată, dacă e vorba de banner."
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "Page address (optional) / Adresa paginii (opțional)"
+      description: "A public page where the problem shows. Leave it empty if you do not want the site in a public issue. / O pagină publică unde se vede problema. Lasă gol dacă nu vrei site-ul într-un issue public."
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Theme and plugins that matter / Tema și pluginurile care contează"
+      description: "Cache, page builder, analytics, multilingual (WPML, Polylang). / Cache, constructor de pagini, statistici, multilingv."
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Screenshots, console errors / Capturi, erori din consolă"
+      description: "Drag images here. For scripts, the browser console (F12) helps. / Trage imaginile aici. Pentru scripturi, consola browserului (F12) ajută."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before you send / Înainte să trimiți"
+      options:
+        - label: "I cleared the page cache after changing BiscuitWP settings. / Am golit cache-ul paginilor după ce am schimbat setările BiscuitWP."
+          required: true
+        - label: "This is not a security problem. / Nu e o problemă de securitate."
+          required: true

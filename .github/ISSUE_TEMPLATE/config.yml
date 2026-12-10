@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Security problem / Problemă de securitate"
+    url: https://github.com/rtdesignstudio/biscuitwp/security/advisories/new
+    about: "Report it privately, never in a public issue. / Raportează privat, niciodată într-un issue public."
+  - name: "Question or private details / Întrebare sau detalii private"
+    url: https://github.com/rtdesignstudio/biscuitwp/blob/main/SUPPORT.md
+    about: "Write to biscuitwp@in.rt.md. / Scrie la biscuitwp@in.rt.md."
+  - name: "Check your site / Verifică site-ul"
+    url: https://biscuitwp.rt.md/en/
+    about: "See what loads before consent, before you report. / Vezi ce se încarcă înainte de acord, înainte să raportezi."

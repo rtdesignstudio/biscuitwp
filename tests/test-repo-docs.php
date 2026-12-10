@@ -35,7 +35,7 @@ cmp_assert( false !== strpos( $sec, '72' ), 'SECURITY.md: 72 hours' );
 cmp_assert( false !== strpos( $sec, '30' ), 'SECURITY.md: 30 days' );
 
 // Forbidden strings in public files.
-foreach ( array( 'README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'readme.txt' ) as $f ) {
+foreach ( array( 'README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'readme.txt', 'SUPPORT.md', '.github/ISSUE_TEMPLATE/config.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/ISSUE_TEMPLATE/idea.yml' ) as $f ) {
 	$c = $cmp_rd_read( $f );
 	cmp_assert( '' !== $c, "{$f}: exists" );
 	foreach ( array( 'rtgit003', 'PROXY_KEY', 'cmp-update', '~/config', 'public_html', 'rtmd' ) as $bad ) {
@@ -48,6 +48,16 @@ $rd = $cmp_rd_read( 'README.md' );
 cmp_assert( false !== strpos( $rd, 'https://biscuitwp.rt.md/securitate/' ) || false !== strpos( $rd, 'https://biscuitwp.rt.md/en/security/' ), 'README: security page link' );
 cmp_assert( false !== strpos( $rd, 'docs/api.md' ), 'README: docs/api.md' );
 cmp_assert( false !== strpos( $rd, 'SECURITY.md' ), 'README: SECURITY.md' );
+cmp_assert( false !== strpos( $rd, 'SUPPORT.md' ), 'README: SUPPORT.md' );
+
+// Support: one public address, the issue forms, security kept private.
+$sp = $cmp_rd_read( 'SUPPORT.md' );
+cmp_assert( false !== strpos( $sp, 'biscuitwp@in.rt.md' ), 'SUPPORT.md: support email' );
+cmp_assert( false !== strpos( $sp, 'template=bug.yml' ) && false !== strpos( $sp, 'template=idea.yml' ), 'SUPPORT.md: links to both issue forms' );
+cmp_assert( false !== strpos( $sp, 'SECURITY.md' ), 'SUPPORT.md: security goes to SECURITY.md' );
+$ic = $cmp_rd_read( '.github/ISSUE_TEMPLATE/config.yml' );
+cmp_assert( false !== strpos( $ic, 'blank_issues_enabled: false' ), 'issue config: blank issues off' );
+cmp_assert( false !== strpos( $ic, 'security/advisories/new' ), 'issue config: private security report link' );
 
 // Plugin header Description.
 preg_match( '/^ \* Description:\s*(.+)$/m', $main, $md );

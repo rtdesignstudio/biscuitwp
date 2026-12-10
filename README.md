@@ -120,6 +120,10 @@ Only what is in the page HTML is blocked. Anything that GTM or other JavaScript 
 
 See [docs/api.md](docs/api.md) for the complete reference.
 
+## Support
+
+Bugs and ideas go to the [GitHub issue forms](https://github.com/rtdesignstudio/biscuitwp/issues/new/choose); questions, or details you do not want in public, to [biscuitwp@in.rt.md](mailto:biscuitwp@in.rt.md). See [SUPPORT.md](SUPPORT.md) for what to check first and what to include.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the tests and build the assets, and [docs/api.md](docs/api.md) for the full developer API.

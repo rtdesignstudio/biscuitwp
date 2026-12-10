@@ -1,0 +1,28 @@
+name: "Idea / Idee"
+description: "A feature, or a service you would like BiscuitWP to block until consent. / O funcție nouă sau un serviciu pe care să-l blocheze BiscuitWP până la acord."
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BiscuitWP stays free and simple, so not every idea gets in, but every one is read. / BiscuitWP rămâne gratuit și simplu, așa că nu orice idee intră, dar fiecare e citită.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What do you need / De ce ai nevoie"
+      description: "The problem on your site, not the solution yet. / Problema de pe site-ul tău, nu încă soluția."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "How you see it / Cum o vezi"
+      description: "What BiscuitWP could do. For a new service: its name, its website and the script or embed address it loads. / Ce ar putea face BiscuitWP. Pentru un serviciu nou: numele, site-ul lui și adresa scriptului sau a embed-ului."
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: "What you do now (optional) / Ce faci acum (opțional)"
+      description: "A workaround, another plugin, a custom service in BiscuitWP. / O ocolire, alt plugin, un serviciu propriu în BiscuitWP."
