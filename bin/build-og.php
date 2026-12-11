@@ -3,14 +3,17 @@
  * The link-preview pictures (Open Graph, 1200×630) of the landing pages, one per language:
  * site/assets/og/og-{ro,en}.png. Writes one HTML page per language (fonts inlined, nothing
  * loaded from the network) and prints its path; bin/build-og.sh screenshots it with Chrome.
+ * With "banner": the header of the "View details" window in the WordPress admin (772×250,
+ * shot at 1× and 2×), assets/img/banner-{ro,en}-{772x250,1544x500}.png in the plugin.
  *
- *   php bin/build-og.php <lang> <out.html>
+ *   php bin/build-og.php <lang> <out.html> [banner]
  */
-if ( 3 !== $argc || ! in_array( $argv[1], array( 'ro', 'en' ), true ) ) {
-	fwrite( STDERR, "Usage: php bin/build-og.php ro|en <out.html>\n" );
+if ( ! in_array( $argc, array( 3, 4 ), true ) || ! in_array( $argv[1], array( 'ro', 'en' ), true ) || ( 4 === $argc && 'banner' !== $argv[3] ) ) {
+	fwrite( STDERR, "Usage: php bin/build-og.php ro|en <out.html> [banner]\n" );
 	exit( 2 );
 }
-$lang = $argv[1];
+$lang   = $argv[1];
+$banner = ( 4 === $argc );
 $root = dirname( __DIR__ );
 
 $t = array(
@@ -93,6 +96,43 @@ li span::before{content:"";width:9px;height:9px;flex:none}
 <div class="banner"><p>' . $t['banner'] . '</p><p class="btns"><span>' . $t['no'] . '</span><span>' . $t['yes'] . '</span></p></div>
 <div class="cols">' . $col( $t['before'], 'off', $t['blocked'] ) . $col( $t['after'], 'on', $t['on'] ) . '</div>
 </div></div></body></html>';
+
+if ( $banner ) {
+	// WordPress lays the plugin name over the bottom-left corner (from y≈174): keep it free.
+	// Two hosts only: three do not fit in 250 px.
+	$col = function ( $title, $cls, $state ) use ( $hosts ) {
+		$rows = '';
+		foreach ( array_slice( $hosts, 0, 2 ) as $h ) {
+			$rows .= '<li class="' . $cls . '"><code>' . $h . '</code><span>' . $state . '</span></li>';
+		}
+		return '<div><p class="h">' . $title . '</p><ul>' . $rows . '</ul></div>';
+	};
+	$html = '<!doctype html><html lang="' . $lang . '"><head><meta charset="utf-8"><style>' . $fonts . '
+*{box-sizing:border-box}
+html,body{margin:0;width:772px;height:250px;overflow:hidden;background:#fff;color:#0a0a0a;font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{display:grid;grid-template-columns:1fr 268px;gap:32px;height:250px;padding:28px 34px 0}
+.sym{height:26px;width:auto;display:block;margin:0 0 16px}
+h1{margin:0 0 0 -.04em;font-size:42px;line-height:1.02;letter-spacing:-.045em;font-weight:600}
+.card{align-self:start;padding:12px;border:1px solid #e6e6e6;border-radius:2px;background:#fff}
+.banner{margin:0 0 10px;padding:10px;border:1px solid #0a0a0a;border-radius:2px}
+.banner p{margin:0;font-size:12px;line-height:1.3}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px!important}
+.btns span{display:flex;align-items:center;justify-content:center;height:26px;border:1px solid #0a0a0a;border-radius:2px;font-size:12px;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.h{margin:0 0 4px;font-size:11px;font-weight:600}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid #e6e6e6}
+li{display:flex;flex-direction:column;gap:1px;padding:4px 0;border-bottom:1px solid #e6e6e6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px}
+li span{display:flex;align-items:center;gap:5px;font-size:10px;color:#767676}
+li span::before{content:"";width:6px;height:6px;flex:none}
+.off span::before{background:#b3261e}
+.on span{color:#0a0a0a}
+.on span::before{border-radius:50%;background:#0a0a0a}
+</style></head><body><div class="page"><div>' . $sym . '<h1>' . $t['title'] . '</h1></div><div class="card">
+<div class="banner"><p>' . $t['banner'] . '</p><p class="btns"><span>' . $t['no'] . '</span><span>' . $t['yes'] . '</span></p></div>
+<div class="cols">' . $col( $t['before'], 'off', $t['blocked'] ) . $col( $t['after'], 'on', $t['on'] ) . '</div>
+</div></div></body></html>';
+}
 
 if ( false === file_put_contents( $argv[2], $html ) ) {
 	fwrite( STDERR, "cannot write {$argv[2]}\n" );

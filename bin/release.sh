@@ -69,7 +69,13 @@ LEGACY_FILE="consent-manager-pro.php"
 # only prefix 1.0.0 sites accept; 1.1.0+ also accept rtdesignstudio/biscuitwp
 # (CMP_Updater::PACKAGE_PREFIXES), so a later release can switch it.
 PACKAGE_BASE="https://github.com/rtdesignstudio/consent-manager-pro/releases/download"
-TESTED_WP="6.9"
+# "Tested up to" (also in readme.txt; a test keeps the two equal). A release or a
+#   re-sign stops while it is behind the latest WordPress, which would show "not
+#   tested" in View details: test on the new WordPress, then raise both. A re-sign
+#   raises tested_wp in both manifests (never lowers it). The latest version comes
+#   from api.wordpress.org (CMP_WP_LATEST overrides it; unreadable: a warning only);
+#   CMP_TESTED_WP overrides TESTED_WP in --dry-run.
+TESTED_WP="7.2"
 REQUIRES_WP="6.0"
 REQUIRES_PHP="7.4"
 # Where the printed scp commands upload (nothing is uploaded by this script).
@@ -115,6 +121,20 @@ while [ $# -gt 0 ]; do
 	esac
 done
 [ -n "$CMD" ] || usage
+if [ -n "${CMP_TESTED_WP:-}" ]; then
+	[ "$DRY" = 1 ] || die "CMP_TESTED_WP is for --dry-run only; a real run uses TESTED_WP in bin/release.sh."
+	TESTED_WP="$CMP_TESTED_WP"
+fi
+if [ "$CMD" = "release" ] || [ "$CMD" = "resign" ]; then
+	LATEST_WP="${CMP_WP_LATEST:-$(curl -fsS --max-time 10 https://api.wordpress.org/core/version-check/1.7/ 2>/dev/null | php -r '$j = json_decode( (string) stream_get_contents( STDIN ), true ); echo isset( $j["offers"][0]["current"] ) && is_string( $j["offers"][0]["current"] ) ? $j["offers"][0]["current"] : "";' 2>/dev/null || true)}"
+	# Major.minor: 7.2.4 counts as 7.2, like WordPress does for "Tested up to".
+	LATEST_WP="$(php -r 'echo preg_match( "/^\d+\.\d+/", $argv[1], $m ) ? $m[0] : "";' -- "$LATEST_WP")"
+	if [ -z "$LATEST_WP" ]; then
+		echo "WARNING: could not read the latest WordPress version; TESTED_WP ($TESTED_WP) not checked." >&2
+	elif php -r 'exit( version_compare( $argv[1], $argv[2], ">" ) ? 0 : 1 );' -- "$LATEST_WP" "$TESTED_WP"; then
+		die "WordPress $LATEST_WP is out and TESTED_WP is $TESTED_WP: View details would say \"not tested\". Test BiscuitWP on WordPress $LATEST_WP, then set TESTED_WP=\"$LATEST_WP\" in bin/release.sh and \"Tested up to: $LATEST_WP\" in readme.txt."
+	fi
+fi
 if [ "$CMD" != "resign" ]; then
 	echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' || die "invalid version '$VERSION' (expected X.Y.Z or X.Y.Z-suffix)"
 fi
@@ -420,11 +440,14 @@ if ( "revoke" === $op ) { // revoke ... <version>
 	}
 	exit( 0 );
 }
-if ( "resign" === $op ) {
+if ( "resign" === $op ) { // resign ... <tested wp>
 	if ( ! $beta && ! $stable ) { fail( "no manifests in " . $state . "; nothing to re-sign." ); }
 	foreach ( array( "beta" => $beta, "stable" => $stable ) as $ch => $m ) {
 		if ( $m ) {
 			$m["revoked"] = $revoked;
+			if ( ! isset( $m["tested_wp"] ) || ! is_string( $m["tested_wp"] ) || version_compare( $a[5], $m["tested_wp"], ">" ) ) {
+				$m["tested_wp"] = $a[5];
+			}
 			write_manifest( $m, $ch, $issued, $sk, $upload );
 		}
 	}
@@ -537,7 +560,7 @@ case "$CMD" in
 		if [ "$CMD" = "revoke" ]; then
 			mtool revoke "$STATE" "$UPLOAD" "$MANIFEST_KEY" "$VERSION"
 		else
-			mtool resign "$STATE" "$UPLOAD" "$MANIFEST_KEY"
+			mtool resign "$STATE" "$UPLOAD" "$MANIFEST_KEY" "$TESTED_WP"
 		fi
 		CHANNELS=""
 		[ ! -f "$UPLOAD/manifest-beta.json" ] || CHANNELS="beta"

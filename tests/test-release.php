@@ -101,6 +101,7 @@ $cmp_rel_env = array(
 	'CMP_MANIFEST_KEY'  => $cmp_rel_tmp . '/manifest.key',
 	'CMP_RELEASE_STATE' => $cmp_rel_tmp . '/state',
 	'CMP_CHANGELOG'     => $cmp_rel_log,
+	'CMP_WP_LATEST'     => '7.2',
 );
 $cmp_rel_up = $cmp_rel_root . '/dist/upload';
 
@@ -144,7 +145,7 @@ cmp_assert_eq( isset( $cmp_rel_m['notes'][0]['items'] ) ? $cmp_rel_m['notes'][0]
 cmp_assert_eq( isset( $cmp_rel_m['notes'][1]['version'] ) ? $cmp_rel_m['notes'][1]['version'] : null, '9.9.8', 'release: older versions follow, newer ones (9.9.10) left out' );
 cmp_assert_eq( count( isset( $cmp_rel_m['notes'] ) ? $cmp_rel_m['notes'] : array() ), 2, 'release: only versions up to 9.9.9 in notes' );
 cmp_assert( false === strpos( json_encode( $cmp_rel_m['notes'] ), 'Not released yet' ) && false === strpos( json_encode( $cmp_rel_m['notes'] ), 'TBD' ), 'release: a "TBD" section above the dated ones never reaches the notes' );
-cmp_assert_eq( array( $cmp_rel_m['requires_wp'], $cmp_rel_m['requires_php'], $cmp_rel_m['tested_wp'] ), array( '6.0', '7.4', '6.9' ), 'release: requirements' );
+cmp_assert_eq( array( $cmp_rel_m['requires_wp'], $cmp_rel_m['requires_php'], $cmp_rel_m['tested_wp'] ), array( '6.0', '7.4', '7.2' ), 'release: requirements' );
 cmp_assert_eq( strtotime( $cmp_rel_m['expires'] ) - strtotime( $cmp_rel_m['issued'] ), 60 * 86400, 'release: expires = issued + 60 days' );
 cmp_assert( is_file( $cmp_rel_tmp . '/state/manifest-beta.json' ), 'release --dry-run: state written to CMP_RELEASE_STATE' );
 cmp_assert( false !== strpos( $out, 'DRY RUN' ) && false !== strpos( $out, 'nu urca' ), 'release --dry-run: says DRY RUN, do not upload' );
@@ -316,6 +317,27 @@ foreach ( array( 'beta' => $cmp_rel_rb, 'stable' => $cmp_rel_rs ) as $cmp_rel_ch
 	cmp_assert_eq( strtotime( $cmp_rel_r['manifest']['expires'] ) - strtotime( $cmp_rel_r['manifest']['issued'] ), 60 * 86400, "--resign: {$cmp_rel_ch} expires - issued = 60 days" );
 	cmp_assert_eq( $cmp_rel_r['manifest']['version'], $cmp_rel_prev['manifest']['version'], "--resign: {$cmp_rel_ch} version unchanged" );
 }
+
+// "Tested up to": never behind the latest WordPress (else WordPress warns in "View details").
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh --resign --dry-run', array( 'CMP_WP_LATEST' => '7.3' ) + $cmp_rel_env );
+cmp_assert( 0 !== $rc && false !== strpos( $out, 'TESTED_WP' ) && false !== strpos( $out, '7.3' ), '--resign: TESTED_WP behind the latest WordPress (7.3) -> refused, says what to change' );
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh 9.9.10 --dry-run --skip-checks', array( 'CMP_WP_LATEST' => '7.3.1' ) + $cmp_rel_env );
+cmp_assert( 0 !== $rc && false !== strpos( $out, 'TESTED_WP' ), 'release: TESTED_WP behind the latest WordPress (7.3.1) -> refused' );
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh --resign --dry-run', array( 'CMP_WP_LATEST' => '7.2.4' ) + $cmp_rel_env );
+cmp_assert_eq( $rc, 0, '--resign: a 7.2.x point release counts as 7.2 (not behind)' . ( 0 !== $rc ? ': ' . substr( $out, -400 ) : '' ) );
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh --resign --dry-run', array( 'CMP_TESTED_WP' => '7.3', 'CMP_WP_LATEST' => '7.3' ) + $cmp_rel_env );
+cmp_assert_eq( $rc, 0, '--resign with a newer TESTED_WP exits 0' . ( 0 !== $rc ? ': ' . substr( $out, -400 ) : '' ) );
+foreach ( array( 'beta', 'stable' ) as $cmp_rel_ch ) {
+	$cmp_rel_r = cmp_rel_eval( $cmp_rel_up, $cmp_rel_ch, $cmp_rel_mpk );
+	cmp_assert_eq( array( $cmp_rel_r['status'], $cmp_rel_r['manifest']['tested_wp'] ), array( 'ok', '7.3' ), "--resign: {$cmp_rel_ch} tested_wp raised to TESTED_WP, signature valid" );
+}
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh --resign --dry-run', array( 'CMP_TESTED_WP' => '7.0', 'CMP_WP_LATEST' => '7.0' ) + $cmp_rel_env );
+cmp_assert_eq( cmp_rel_eval( $cmp_rel_up, 'stable', $cmp_rel_mpk )['manifest']['tested_wp'], '7.3', '--resign: tested_wp is never lowered' );
+list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh --resign', array( 'CMP_TESTED_WP' => '7.3' ) + $cmp_rel_env + array( 'CMP_RELEASE_PREFLIGHT_ONLY' => '1' ) );
+cmp_assert( 0 !== $rc && false !== strpos( $out, 'CMP_TESTED_WP' ), 'CMP_TESTED_WP is for --dry-run only' );
+preg_match( '/^TESTED_WP="([^"]+)"/m', (string) file_get_contents( $cmp_rel_root . '/bin/release.sh' ), $cmp_rel_tw );
+preg_match( '/^Tested up to:\s*(\S+)/m', (string) file_get_contents( $cmp_rel_root . '/readme.txt' ), $cmp_rel_rt );
+cmp_assert_eq( isset( $cmp_rel_rt[1] ) ? $cmp_rel_rt[1] : null, isset( $cmp_rel_tw[1] ) ? $cmp_rel_tw[1] : 'missing', 'readme.txt "Tested up to" = TESTED_WP in bin/release.sh' );
 
 // --skip-checks only together with --dry-run; unknown command refused.
 list( $rc, $out ) = cmp_rel_run( 'bash bin/release.sh 9.9.9 --skip-checks', $cmp_rel_env + array( 'CMP_RELEASE_PREFLIGHT_ONLY' => '1' ) );

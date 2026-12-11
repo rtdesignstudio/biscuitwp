@@ -786,7 +786,28 @@ class CMP_Updater {
 		$info->sections      = array(
 			'changelog' => self::changelog_html( isset( $m['notes'] ) && is_array( $m['notes'] ) ? $m['notes'] : array() ),
 		);
+		$info->banners       = self::banners( defined( 'CMP_URL' ) ? CMP_URL : '', function_exists( 'get_user_locale' ) ? get_user_locale() : '' );
 		return $info;
+	}
+
+	/**
+	 * Pure: the header picture of the "View details" window, shipped in the
+	 * plugin (no request to another host). Romanian for ro_* users, English
+	 * otherwise. No plugin URL: none.
+	 *
+	 * @param string $base   Plugin folder URL, with the trailing slash.
+	 * @param string $locale Admin user locale.
+	 * @return array{low?: string, high?: string}
+	 */
+	public static function banners( $base, $locale ) {
+		if ( '' === (string) $base ) {
+			return array();
+		}
+		$lang = ( 0 === strpos( (string) $locale, 'ro' ) ) ? 'ro' : 'en';
+		return array(
+			'low'  => $base . 'assets/img/banner-' . $lang . '-772x250.png',
+			'high' => $base . 'assets/img/banner-' . $lang . '-1544x500.png',
+		);
 	}
 
 	/** Pure: notes -> <h4>version – date</h4><ul><li>item</li></ul>, every string escaped. */

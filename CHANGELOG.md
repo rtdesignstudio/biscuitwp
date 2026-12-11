@@ -2,6 +2,14 @@
 
 BiscuitWP (fost Consent Manager Pro). Fiecare versiune are o secțiune `## X.Y.Z – AAAA-LL-ZZ`; `bin/release.sh` ia de aici notele din manifestul de update (ultimele 5 versiuni, text simplu).
 
+## 1.2.3 – TBD
+
+- Fereastra „Vezi detaliile” a modulului are o imagine sus, ca modulele de pe
+  wordpress.org: în română pentru adminii cu limba română, în engleză pentru
+  ceilalți. Imaginea vine din modul, nu de pe alt site.
+- Testat cu WordPress 7.2: dispare avertizarea „nu a fost testat cu versiunea
+  actuală a WordPress”.
+
 ## 1.2.2 – 2026-12-10
 
 - Ghid: secțiunea „Informații pentru suport”, cu versiunile și setările care

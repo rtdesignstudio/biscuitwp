@@ -938,6 +938,21 @@ cmp_assert_eq( $t_info->requires, '6.0', 'plugin_info: requires' );
 cmp_assert_eq( $t_info->requires_php, '7.4', 'plugin_info: requires_php' );
 cmp_assert_eq( $t_info->tested, '6.9', 'plugin_info: tested' );
 cmp_assert( isset( $t_info->author ) && '' !== $t_info->author, 'plugin_info: author' );
+// Banner of the "View details" window: shipped in the plugin, Romanian for ro_* users, English otherwise.
+$t_b = CMP_Updater::banners( 'https://ex.test/wp-content/plugins/biscuitwp/', 'ro_RO' );
+cmp_assert_eq( $t_b, array( 'low' => 'https://ex.test/wp-content/plugins/biscuitwp/assets/img/banner-ro-772x250.png', 'high' => 'https://ex.test/wp-content/plugins/biscuitwp/assets/img/banner-ro-1544x500.png' ), 'banners: ro_RO -> Romanian, low 772x250 + high 1544x500 from the plugin folder' );
+cmp_assert_eq( CMP_Updater::banners( 'https://ex.test/p/', 'ru_RU' )['high'], 'https://ex.test/p/assets/img/banner-en-1544x500.png', 'banners: other locale -> English' );
+cmp_assert_eq( CMP_Updater::banners( 'https://ex.test/p/', '' )['low'], 'https://ex.test/p/assets/img/banner-en-772x250.png', 'banners: no locale -> English' );
+cmp_assert_eq( CMP_Updater::banners( '', 'ro_RO' ), array(), 'banners: no plugin URL -> none' );
+foreach ( array( 'ro', 'en' ) as $t_l ) {
+	foreach ( array( '772x250', '1544x500' ) as $t_sz ) {
+		$t_f = dirname( __DIR__ ) . '/assets/img/banner-' . $t_l . '-' . $t_sz . '.png';
+		$t_s = is_readable( $t_f ) ? getimagesize( $t_f ) : false;
+		cmp_assert( $t_s && $t_s[0] . 'x' . $t_s[1] === $t_sz, 'banners: assets/img/banner-' . $t_l . '-' . $t_sz . '.png exists at that size' );
+	}
+}
+$t_usrc = (string) file_get_contents( dirname( __DIR__ ) . '/includes/modules/class-updater.php' );
+cmp_assert( 1 === preg_match( '#\$info->banners\s*=\s*self::banners\(\s*defined\(\s*\'CMP_URL\'\s*\)\s*\?\s*CMP_URL\s*:\s*\'\',\s*function_exists\(\s*\'get_user_locale\'\s*\)\s*\?\s*get_user_locale\(\)\s*:\s*\'\'\s*\);#', $t_usrc ), 'plugin_info: banners from CMP_URL and the admin user locale' );
 $t_cl = $t_info->sections['changelog'];
 cmp_assert( false === strpos( $t_cl, '<script>' ), 'plugin_info: no raw <script> in changelog' );
 cmp_assert( false !== strpos( $t_cl, '&lt;script&gt;alert(1)&lt;/script&gt;' ), 'plugin_info: notes text escaped in changelog' );
