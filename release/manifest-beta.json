@@ -8,10 +8,10 @@
     "signature": "kba1BsAXIOpakhWgGE/aKWrIhL/Gao4rPaCQLFBTzVRfR6syuRiJE4EpRuxVcKpsfi+Xwj8vfD855920Zqa5Dw==",
     "requires_wp": "6.0",
     "requires_php": "7.4",
-    "tested_wp": "6.9",
+    "tested_wp": "7.2",
     "released": "2026-12-10T09:31:03Z",
-    "issued": "2026-12-10T09:31:03Z",
-    "expires": "2027-02-08T09:31:03Z",
+    "issued": "2026-12-11T11:18:06Z",
+    "expires": "2027-02-09T11:18:06Z",
     "revoked": [],
     "notes": [
         {
